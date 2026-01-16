@@ -5,14 +5,14 @@ export async function POST(request: NextRequest) {
   try {
     const { name, email } = await request.json()
 
-    // Get environment variables
-    const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
-    const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+    // Prefer private service role on the server, fall back to anon if that's all we have.
+    const supabaseUrl = process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL
+    const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
 
-    if (!supabaseUrl || !supabaseAnonKey) {
-      console.error('Missing Supabase env vars:', { 
-        hasUrl: !!supabaseUrl, 
-        hasKey: !!supabaseAnonKey 
+    if (!supabaseUrl || !supabaseKey) {
+      console.error('Missing Supabase env vars:', {
+        hasUrl: !!supabaseUrl,
+        hasKey: !!supabaseKey,
       })
       return NextResponse.json(
         { error: 'Server configuration error' },
@@ -21,7 +21,12 @@ export async function POST(request: NextRequest) {
     }
 
     // Create Supabase client
-    const supabase = createClient(supabaseUrl, supabaseAnonKey)
+    const supabase = createClient(supabaseUrl, supabaseKey, {
+      auth: {
+        autoRefreshToken: false,
+        persistSession: false,
+      },
+    })
 
     // Validate input
     if (!name || !email) {
@@ -84,4 +89,3 @@ export async function POST(request: NextRequest) {
     )
   }
 }
-

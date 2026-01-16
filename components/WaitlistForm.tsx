@@ -10,11 +10,13 @@ export default function WaitlistForm() {
   })
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle')
+  const [errorMessage, setErrorMessage] = useState('')
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     setIsSubmitting(true)
     setSubmitStatus('idle')
+    setErrorMessage('')
 
     try {
       const response = await fetch('/api/waitlist', {
@@ -39,8 +41,12 @@ export default function WaitlistForm() {
       console.error('Error submitting form:', error)
       const errorMessage = error instanceof Error ? error.message : 'Something went wrong. Please try again.'
       console.error('Full error:', errorMessage)
+      setErrorMessage(errorMessage)
       setSubmitStatus('error')
-      setTimeout(() => setSubmitStatus('idle'), 5000)
+      setTimeout(() => {
+        setSubmitStatus('idle')
+        setErrorMessage('')
+      }, 5000)
     } finally {
       setIsSubmitting(false)
     }
@@ -93,7 +99,9 @@ export default function WaitlistForm() {
         </p>
       )}
       {submitStatus === 'error' && (
-        <p className="text-red-400 text-sm font-medium">Something went wrong. Please try again. Check the console for details.</p>
+        <p className="text-red-400 text-sm font-medium">
+          {errorMessage || 'Something went wrong. Please try again. Check the console for details.'}
+        </p>
       )}
     </div>
   )
