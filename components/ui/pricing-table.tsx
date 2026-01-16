@@ -35,7 +35,7 @@ export type BillingCycle = 'monthly' | 'annually';
 /**
  * Props for the PricingTable component.
  */
-export interface PricingTableProps extends React.ComponentPropsWithoutRef<'div'> {
+export interface PricingTableProps extends Omit<React.ComponentPropsWithoutRef<'div'>, 'onSelect'> {
   /**
    * Array of pricing plans to display.
    */
