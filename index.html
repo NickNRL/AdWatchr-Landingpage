@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AdWatchr | AI-Powered Ad Intelligence</title>
+    
+    <meta name="description" content="Track every competitor ad. Powered by Ai Scout Agent.">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Old-school editorial colors */
+            --cream: #F5F1E8;
+            --off-white: #FDFBF7;
+            --black: #0A0A0A;
+            --dark-gray: #2C2C2C;
+            --mid-gray: #5A5A5A;
+            --light-gray: #C8C4B7;
+            --red: #C1272D;
+            --dark-red: #8B1E23;
+            --gold: #D4AF37;
+        }
+
+        body {
+            background: var(--cream);
+            color: var(--black);
+            font-family: 'Inter', serif;
+            overflow-x: hidden;
+            line-height: 1.7;
+        }
+
+        /* Timeline Container - Fixed Right Side */
+        .timeline-container {
+            position: fixed;
+            right: 80px;
+            top: 0;
+            height: 100vh;
+            width: 400px;
+            display: flex;
+            align-items: center;
+            z-index: 999;
+            pointer-events: none;
+        }
+
+        .timeline-track {
+            position: relative;
+            height: 600px;
+            width: 100%;
+        }
+
+        /* Vertical Line */
+        .timeline-line {
+            position: absolute;
+            left: 40px;
+            top: 0;
+            width: 3px;
+            height: 0;
+            background: linear-gradient(to bottom, var(--red), var(--dark-red));
+            transition: height 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 0 20px rgba(193, 39, 45, 0.3);
+        }
+
+        /* Timeline Nodes */
+        .timeline-node {
+            position: absolute;
+            left: 0;
+            width: 80px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transform: scale(0.5);
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .timeline-node.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .timeline-node-inner {
+            width: 48px;
+            height: 48px;
+            background: var(--off-white);
+            border: 4px solid var(--red);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 20px;
+            color: var(--red);
+            box-shadow: 0 4px 16px rgba(193, 39, 45, 0.4);
+            position: relative;
+        }
+
+        .timeline-node.active .timeline-node-inner {
+            animation: pulse-node 2s infinite;
+        }
+
+        @keyframes pulse-node {
+            0%, 100% {
+                box-shadow: 0 4px 16px rgba(193, 39, 45, 0.4);
+            }
+            50% {
+                box-shadow: 0 4px 32px rgba(193, 39, 45, 0.8), 0 0 40px rgba(193, 39, 45, 0.4);
+            }
+        }
+
+        /* Timeline Labels */
+        .timeline-label {
+            position: absolute;
+            left: 100px;
+            width: 280px;
+            opacity: 0;
+            transform: translateX(-20px);
+            transition: all 0.5s ease;
+            pointer-events: auto;
+        }
+
+        .timeline-label.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .timeline-label-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            background: var(--red);
+            color: var(--off-white);
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 8px;
+            border-radius: 2px;
+        }
+
+        .timeline-label-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 900;
+            margin-bottom: 6px;
+            color: var(--black);
+            letter-spacing: -0.02em;
+        }
+
+        .timeline-label-desc {
+            font-size: 13px;
+            line-height: 1.6;
+            color: var(--mid-gray);
+        }
+
+        /* Position nodes */
+        .timeline-node:nth-child(1) { top: 0; }
+        .timeline-node:nth-child(2) { top: 180px; }
+        .timeline-node:nth-child(3) { top: 360px; }
+        .timeline-node:nth-child(4) { top: 540px; }
+
+        .timeline-label:nth-child(1) { top: 0; }
+        .timeline-label:nth-child(2) { top: 180px; }
+        .timeline-label:nth-child(3) { top: 360px; }
+        .timeline-label:nth-child(4) { top: 540px; }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 32px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: var(--cream);
+            border-bottom: 1px solid rgba(200, 196, 183, 0.3);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 900;
+            letter-spacing: -0.02em;
+            color: var(--black);
+        }
+
+        .logo-sub {
+            font-size: 11px;
+            font-weight: 400;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--red);
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn {
+            padding: 14px 32px;
+            border: 2px solid var(--black);
+            background: var(--black);
+            color: var(--off-white);
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.2s;
+            cursor: pointer;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .btn:hover {
+            background: var(--red);
+            border-color: var(--red);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(193, 39, 45, 0.3);
+        }
+
+        /* Main Content */
+        .content {
+            max-width: 900px;
+            margin-left: 60px;
+            padding: 140px 0 100px;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 0 0 100px 0;
+        }
+
+        .hero-kicker {
+            font-family: 'Libre Baskerville', serif;
+            font-style: italic;
+            font-size: 20px;
+            color: var(--red);
+            margin-bottom: 32px;
+            letter-spacing: -0.01em;
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(56px, 9vw, 120px);
+            font-weight: 900;
+            line-height: 0.95;
+            letter-spacing: -0.04em;
+            margin-bottom: 40px;
+            color: var(--black);
+        }
+
+        .hero-title .serif-italic {
+            font-style: italic;
+            font-weight: 400;
+            display: block;
+            margin-top: 16px;
+            color: var(--dark-gray);
+        }
+
+        .hero-subtitle {
+            font-size: 22px;
+            line-height: 1.6;
+            color: var(--mid-gray);
+            margin-bottom: 48px;
+            max-width: 600px;
+            font-weight: 400;
+        }
+
+        .hero-subtitle strong {
+            color: var(--black);
+            font-weight: 700;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+        }
+
+        .btn-hero {
+            padding: 20px 48px;
+            font-size: 14px;
+        }
+
+        .social-proof {
+            font-size: 14px;
+            color: var(--mid-gray);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .social-proof::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: var(--red);
+            border-radius: 50%;
+            animation: pulse-dot 2s infinite;
+        }
+
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+
+        /* Section Styling */
+        .section {
+            padding: 120px 0;
+            min-height: 600px;
+        }
+
+        .section-header {
+            margin-bottom: 80px;
+        }
+
+        .section-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--red);
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(40px, 6vw, 72px);
+            font-weight: 900;
+            line-height: 1.1;
+            letter-spacing: -0.03em;
+            margin-bottom: 24px;
+            color: var(--black);
+        }
+
+        .section-title .serif-italic {
+            font-style: italic;
+            font-weight: 400;
+            display: block;
+            margin-top: 8px;
+            color: var(--dark-gray);
+        }
+
+        .section-description {
+            font-size: 18px;
+            line-height: 1.7;
+            color: var(--mid-gray);
+            max-width: 600px;
+        }
+
+        /* Feature Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 32px;
+            margin-top: 60px;
+        }
+
+        .feature-card {
+            background: var(--off-white);
+            border: 2px solid var(--light-gray);
+            padding: 40px 36px;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            border-color: var(--red);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(193, 39, 45, 0.15);
+        }
+
+        .feature-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 48px;
+            font-weight: 900;
+            color: var(--red);
+            margin-bottom: 16px;
+            line-height: 1;
+        }
+
+        .feature-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--black);
+        }
+
+        .feature-description {
+            font-size: 15px;
+            line-height: 1.7;
+            color: var(--mid-gray);
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 160px 0;
+            text-align: center;
+        }
+
+        .cta-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(48px, 8vw, 96px);
+            font-weight: 900;
+            line-height: 1.1;
+            letter-spacing: -0.03em;
+            margin-bottom: 32px;
+            color: var(--black);
+        }
+
+        .cta-title .serif-italic {
+            font-style: italic;
+            font-weight: 400;
+            display: block;
+            margin-top: 12px;
+            color: var(--dark-gray);
+        }
+
+        .cta-subtitle {
+            font-size: 18px;
+            color: var(--mid-gray);
+            margin-bottom: 48px;
+        }
+
+        /* Footer */
+        footer {
+            border-top: 2px solid var(--light-gray);
+            padding: 60px;
+            background: var(--off-white);
+        }
+
+        .footer-content {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 900;
+            color: var(--black);
+        }
+
+        .copyright {
+            color: var(--mid-gray);
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        /* Corner Labels */
+        .corner-label {
+            position: fixed;
+            font-size: 10px;
+            letter-spacing: 0.3em;
+            font-weight: 700;
+            opacity: 0.4;
+            text-transform: uppercase;
+            z-index: 1001;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .label-top-right { top: 32px; right: 32px; }
+        .label-bottom-left { bottom: 32px; left: 60px; }
+
+        /* Mobile Timeline - Inline with content */
+        .mobile-timeline {
+            display: none;
+            max-width: 600px;
+            margin: 80px auto;
+            position: relative;
+        }
+
+        .mobile-timeline-line {
+            position: absolute;
+            left: 23px;
+            top: 0;
+            width: 2px;
+            height: 0;
+            background: linear-gradient(to bottom, var(--red), var(--dark-red));
+            transition: height 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .mobile-timeline-item {
+            display: flex;
+            gap: 32px;
+            margin-bottom: 60px;
+            position: relative;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s ease;
+        }
+
+        .mobile-timeline-item.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .mobile-timeline-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .mobile-timeline-node {
+            width: 48px;
+            height: 48px;
+            background: var(--off-white);
+            border: 3px solid var(--red);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 18px;
+            color: var(--red);
+            flex-shrink: 0;
+            z-index: 2;
+            position: relative;
+            transform: scale(0.8);
+            transition: transform 0.3s ease;
+        }
+
+        .mobile-timeline-item.active .mobile-timeline-node {
+            transform: scale(1);
+            box-shadow: 0 4px 16px rgba(193, 39, 45, 0.4);
+        }
+
+        .mobile-timeline-content {
+            padding-top: 8px;
+        }
+
+        .mobile-timeline-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            background: var(--red);
+            color: var(--off-white);
+            font-size: 9px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 8px;
+        }
+
+        .mobile-timeline-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            font-weight: 900;
+            margin-bottom: 8px;
+            color: var(--black);
+        }
+
+        .mobile-timeline-desc {
+            font-size: 14px;
+            line-height: 1.6;
+            color: var(--mid-gray);
+        }
+
+        /* Responsive */
+        @media (max-width: 1400px) {
+            .timeline-container {
+                display: none;
+            }
+
+            .mobile-timeline {
+                display: block;
+            }
+
+            .content {
+                max-width: 1000px;
+                margin: 0 auto;
+                padding-left: 60px;
+                padding-right: 60px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 24px 32px;
+            }
+
+            .content {
+                margin-left: 32px;
+                padding-left: 0;
+                padding-right: 32px;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .label-bottom-left {
+                left: 32px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Corner Labels -->
+    <div class="corner-label label-bottom-left">ADWATCHR</div>
+    <div class="corner-label label-top-right">BETA 2024</div>
+
+    <!-- Navigation -->
+    <nav>
+        <div>
+            <div class="logo">AdWatchr</div>
+            <div class="logo-sub">Intelligence Platform</div>
+        </div>
+        <a href="#" class="btn">Join Beta</a>
+    </nav>
+
+    <!-- Fixed Timeline - Right Side -->
+    <div class="timeline-container">
+        <div class="timeline-track">
+            <div class="timeline-line" id="timelineLine"></div>
+            
+            <!-- Node 1 -->
+            <div class="timeline-node" data-section="0">
+                <div class="timeline-node-inner">1</div>
+            </div>
+            <div class="timeline-label" data-section="0">
+                <div class="timeline-label-badge">Ai AGENT</div>
+                <div class="timeline-label-title">Scout Discovers</div>
+                <div class="timeline-label-desc">Ai finds competitors in your industry automatically</div>
+            </div>
+
+            <!-- Node 2 -->
+            <div class="timeline-node" data-section="1">
+                <div class="timeline-node-inner">2</div>
+            </div>
+            <div class="timeline-label" data-section="1">
+                <div class="timeline-label-title">Auto-Collect</div>
+                <div class="timeline-label-desc">Extension + API capture every ad 24/7</div>
+            </div>
+
+            <!-- Node 3 -->
+            <div class="timeline-node" data-section="2">
+                <div class="timeline-node-inner">3</div>
+            </div>
+            <div class="timeline-label" data-section="2">
+                <div class="timeline-label-title">Detect Changes</div>
+                <div class="timeline-label-desc">Ai identifies new campaigns and modifications</div>
+            </div>
+
+            <!-- Node 4 -->
+            <div class="timeline-node" data-section="3">
+                <div class="timeline-node-inner">4</div>
+            </div>
+            <div class="timeline-label" data-section="3">
+                <div class="timeline-label-title">Instant Alerts</div>
+                <div class="timeline-label-desc">Get notified the moment something changes</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="content">
+        <!-- Hero Section -->
+        <section class="hero" data-timeline-section="0">
+            <div class="hero-kicker">Stop searching manually</div>
+            
+            <h1 class="hero-title">
+                Ai Finds Every
+                <span class="serif-italic">competitor ad</span>
+            </h1>
+
+            <p class="hero-subtitle">
+                Our <strong>Scout Agent AI</strong> discovers competitors you didn't know existed, 
+                monitors their ads 24/7, and alerts you instantly when they launch new campaigns.
+            </p>
+
+            <div class="hero-cta">
+                <a href="#" class="btn btn-hero">Join the Beta</a>
+                <div class="social-proof">500+ on the waitlist</div>
+            </div>
+        </section>
+
+        <!-- Mobile Timeline (shows on mobile/tablet) -->
+        <div class="mobile-timeline">
+            <div class="mobile-timeline-line"></div>
+            
+            <div class="mobile-timeline-item">
+                <div class="mobile-timeline-node">1</div>
+                <div class="mobile-timeline-content">
+                    <div class="mobile-timeline-badge">Ai AGENT</div>
+                    <h3 class="mobile-timeline-title">Scout Discovers</h3>
+                    <p class="mobile-timeline-desc">Ai finds competitors in your industry automatically</p>
+                </div>
+            </div>
+
+            <div class="mobile-timeline-item">
+                <div class="mobile-timeline-node">2</div>
+                <div class="mobile-timeline-content">
+                    <h3 class="mobile-timeline-title">Auto-Collect</h3>
+                    <p class="mobile-timeline-desc">Extension + API capture every ad 24/7</p>
+                </div>
+            </div>
+
+            <div class="mobile-timeline-item">
+                <div class="mobile-timeline-node">3</div>
+                <div class="mobile-timeline-content">
+                    <h3 class="mobile-timeline-title">Detect Changes</h3>
+                    <p class="mobile-timeline-desc">Ai identifies new campaigns and modifications</p>
+                </div>
+            </div>
+
+            <div class="mobile-timeline-item">
+                <div class="mobile-timeline-node">4</div>
+                <div class="mobile-timeline-content">
+                    <h3 class="mobile-timeline-title">Instant Alerts</h3>
+                    <p class="mobile-timeline-desc">Get notified the moment something changes</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 1 -->
+        <section class="section" data-timeline-section="1">
+            <div class="section-header">
+                <div class="section-number">01 — Intelligence</div>
+                <h2 class="section-title">
+                    Built for Speed
+                    <span class="serif-italic">& precision</span>
+                </h2>
+                <p class="section-description">
+                    Access competitor ads from every platform in 2 clicks. 
+                    Save your favorites and see what works.
+                </p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-number">01</div>
+                    <h3 class="feature-title">Scout Agent AI</h3>
+                    <p class="feature-description">
+                        Set missions and let Ai discover competitors you never knew existed
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-number">02</div>
+                    <h3 class="feature-title">Real-Time Monitoring</h3>
+                    <p class="feature-description">
+                        Track Facebook & Instagram ads 24/7 with automated collection
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2 -->
+        <section class="section" data-timeline-section="2">
+            <div class="section-header">
+                <div class="section-number">02 — Detection</div>
+                <h2 class="section-title">
+                    Never Miss
+                    <span class="serif-italic">a campaign</span>
+                </h2>
+                <p class="section-description">
+                    AI-powered change detection identifies new ads, removed campaigns, 
+                    and creative modifications automatically.
+                </p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-number">03</div>
+                    <h3 class="feature-title">Change Detection</h3>
+                    <p class="feature-description">
+                        Never miss a creative update, headline change, or campaign launch
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-number">04</div>
+                    <h3 class="feature-title">Save & Organize</h3>
+                    <p class="feature-description">
+                        Build collections of winning ads and share with your team
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3 -->
+        <section class="section" data-timeline-section="3">
+            <div class="section-header">
+                <div class="section-number">03 — Analytics</div>
+                <h2 class="section-title">
+                    Track Trends
+                    <span class="serif-italic">over time</span>
+                </h2>
+                <p class="section-description">
+                    See patterns in successful campaigns with our analytics dashboard 
+                    and Meta API integration.
+                </p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-number">05</div>
+                    <h3 class="feature-title">Analytics Dashboard</h3>
+                    <p class="feature-description">
+                        Track ad trends and identify patterns in successful campaigns
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-number">06</div>
+                    <h3 class="feature-title">Meta API</h3>
+                    <p class="feature-description">
+                        Official Meta Ad Library API for stable data collection
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta-section">
+            <h2 class="cta-title">
+                Ready to Dominate
+                <span class="serif-italic">your market?</span>
+            </h2>
+            <p class="cta-subtitle">
+                Join 500+ marketers on the waitlist. Be first when we launch.
+            </p>
+            <a href="#" class="btn btn-hero">Join the Beta</a>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">AdWatchr</div>
+            <div class="copyright">© 2024 — Powered by AI</div>
+        </div>
+    </footer>
+
+    <script>
+        // Dynamic Timeline Animation on Scroll
+        const timelineLine = document.getElementById('timelineLine');
+        const timelineNodes = document.querySelectorAll('.timeline-node');
+        const timelineLabels = document.querySelectorAll('.timeline-label');
+        const sections = document.querySelectorAll('[data-timeline-section]');
+
+        function updateTimeline() {
+            const scrollPosition = window.scrollY;
+            const windowHeight = window.innerHeight;
+            const docHeight = document.documentElement.scrollHeight;
+            
+            // Calculate scroll progress
+            const scrollProgress = scrollPosition / (docHeight - windowHeight);
+            const lineHeight = 600; // Match timeline-track height
+            const currentHeight = scrollProgress * lineHeight * 2.5; // Extend beyond visible area
+            
+            // Update line height
+            timelineLine.style.height = Math.min(currentHeight, lineHeight) + 'px';
+            
+            // Activate nodes and labels based on section visibility
+            sections.forEach((section, index) => {
+                const rect = section.getBoundingClientRect();
+                const sectionMiddle = rect.top + rect.height / 2;
+                
+                // Activate when section is in middle of viewport
+                if (sectionMiddle < windowHeight * 0.6 && sectionMiddle > -rect.height * 0.4) {
+                    timelineNodes[index]?.classList.add('active');
+                    timelineLabels[index]?.classList.add('active');
+                } else {
+                    timelineNodes[index]?.classList.remove('active');
+                    timelineLabels[index]?.classList.remove('active');
+                }
+            });
+        }
+
+        // Throttle scroll for performance
+        let ticking = false;
+        window.addEventListener('scroll', () => {
+            if (!ticking) {
+                window.requestAnimationFrame(() => {
+                    updateTimeline();
+                    ticking = false;
+                });
+                ticking = true;
+            }
+        });
+
+        // Initial update
+        updateTimeline();
+
+        // Mobile Timeline Animation
+        const mobileTimeline = document.querySelector('.mobile-timeline');
+        const mobileTimelineLine = document.querySelector('.mobile-timeline-line');
+        const mobileTimelineItems = document.querySelectorAll('.mobile-timeline-item');
+
+        function updateMobileTimeline() {
+            if (!mobileTimeline || window.innerWidth > 1400) return;
+
+            const rect = mobileTimeline.getBoundingClientRect();
+            const windowHeight = window.innerHeight;
+            
+            // Calculate line height based on scroll progress through timeline
+            if (rect.top < windowHeight && rect.bottom > 0) {
+                const visibleTop = Math.max(0, windowHeight - rect.top);
+                const timelineHeight = mobileTimeline.offsetHeight;
+                const progress = Math.min(visibleTop / timelineHeight, 1);
+                mobileTimelineLine.style.height = (progress * 100) + '%';
+            }
+
+            // Activate items as they come into view
+            mobileTimelineItems.forEach((item, index) => {
+                const itemRect = item.getBoundingClientRect();
+                if (itemRect.top < windowHeight * 0.8) {
+                    setTimeout(() => {
+                        item.classList.add('active');
+                    }, index * 150);
+                }
+            });
+        }
+
+        // Add mobile timeline to scroll listener
+        window.addEventListener('scroll', () => {
+            if (!ticking) {
+                window.requestAnimationFrame(() => {
+                    updateTimeline();
+                    updateMobileTimeline();
+                    ticking = false;
+                });
+                ticking = true;
+            }
+        });
+
+        // Initial mobile timeline update
+        updateMobileTimeline();
+    </script>
+</body>
+</html>
