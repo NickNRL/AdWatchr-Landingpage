@@ -16,8 +16,8 @@ import { motion, AnimatePresence } from "framer-motion";
 
 import { createClient } from "@supabase/supabase-js";
 
-const supabaseUrl = "https://cskliqbmbdgnkpaialoa.supabase.co";
-const supabaseAnonKey = "sb_publishable_ugkqjgoXDJMIh5-flsDY7g_bfp-isOV";
+const supabaseUrl = "https://acgplrciphidshndqxdp.supabase.co";
+const supabaseAnonKey = "sb_publishable_ANc4RiBBCqwL-5dljACELw_AiiYjaNK";
 const supabase = createClient(supabaseUrl, supabaseAnonKey);
 
 export default function Home() {
@@ -35,7 +35,7 @@ export default function Home() {
     const name = formData.get("name")?.toString();
     const email = formData.get("email")?.toString();
 
-    console.log("Submitting:", { name, email });
+    console.log("Submitting to waitlist:", { name, email });
 
     if (!name || !email) {
       toast({
@@ -48,31 +48,16 @@ export default function Home() {
     }
 
     try {
-      const now = new Date().toISOString();
-      const payload = { 
-        id: crypto.randomUUID(),
-        name: name, 
-        email: email, 
-        role: 'user', 
-        isActive: true,
-        createdAt: now,
-        updatedAt: now
-      };
-      
-      console.log("Submitting Payload:", payload);
-
       const { data, error } = await supabase
-        .from("User")
-        .insert(payload)
+        .from("waitlist")
+        .insert({ 
+          name: name, 
+          email: email 
+        })
         .select();
 
       if (error) {
-        console.error("Supabase Error Details:", {
-          message: error.message,
-          code: error.code,
-          details: error.details,
-          hint: error.details
-        });
+        console.error("Supabase Error Details:", error);
         throw error;
       }
 
