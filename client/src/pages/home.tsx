@@ -37,10 +37,15 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen bg-black text-white font-sans selection:bg-primary/40 selection:text-white uppercase-headings">
+    <div className="min-h-screen bg-black text-white font-sans selection:bg-primary/40 selection:text-white uppercase-headings relative">
+      {/* Background Layering */}
+      <div className="fixed inset-0 pointer-events-none z-0 tactical-mesh opacity-40" />
+      <div className="fixed inset-0 pointer-events-none z-0 bg-[radial-gradient(circle_at_20%_30%,rgba(220,38,38,0.05)_0%,transparent_50%)]" />
+      <div className="fixed inset-0 pointer-events-none z-0 bg-[radial-gradient(circle_at_80%_70%,rgba(220,38,38,0.03)_0%,transparent_50%)]" />
+
       <Navbar onOpenModal={handleOpenModal} />
       
-      <main>
+      <main className="relative z-10">
         <Hero onOpenModal={handleOpenModal} />
         
         {/* Assets Intelligence / Social Proof */}
