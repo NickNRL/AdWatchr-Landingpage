@@ -3,6 +3,13 @@ import Navbar from "@/components/landing/Navbar";
 import Footer from "@/components/landing/Footer";
 import { motion } from "framer-motion";
 
+import stock1 from "@assets/stock_images/modern_office_dashbo_df93de10.jpg";
+import stock2 from "@assets/stock_images/modern_office_dashbo_debe7117.jpg";
+import stock3 from "@assets/stock_images/modern_office_dashbo_fc2554d5.jpg";
+import stock4 from "@assets/stock_images/modern_office_dashbo_543bab71.jpg";
+import stock5 from "@assets/stock_images/modern_office_dashbo_e4ca9ed7.jpg";
+import stock6 from "@assets/stock_images/modern_office_dashbo_28c88048.jpg";
+
 const posts = [
   {
     title: "How to Spy on Competitor Meta Ads in 2026",
@@ -11,7 +18,8 @@ const posts = [
     category: "TACTICAL",
     link: "/blog/meta-ads",
     readTime: "5 MIN READ",
-    author: "AGR-01"
+    author: "AGR-01",
+    image: stock2
   },
   {
     title: "Decrypting the TikTok Ad Algorithm",
@@ -20,7 +28,8 @@ const posts = [
     category: "SIGNAL",
     link: "/blog/tiktok-ads",
     readTime: "4 MIN READ",
-    author: "AGR-02"
+    author: "AGR-02",
+    image: stock3
   },
   {
     title: "Scout Agent AI: The Future of Market Research",
@@ -29,7 +38,8 @@ const posts = [
     category: "AI INTEL",
     link: "/blog/scout-ai",
     readTime: "6 MIN READ",
-    author: "AGR-01"
+    author: "AGR-01",
+    image: stock4
   },
   {
     title: "The Death of Static Creative",
@@ -38,7 +48,8 @@ const posts = [
     category: "CREATIVE",
     link: "/blog/dynamic-creative",
     readTime: "7 MIN READ",
-    author: "AGR-03"
+    author: "AGR-03",
+    image: stock5
   },
   {
     title: "Scaling Past $10k/Day: The Signal Problem",
@@ -47,7 +58,8 @@ const posts = [
     category: "SCALING",
     link: "/blog/scaling-signals",
     readTime: "5 MIN READ",
-    author: "AGR-01"
+    author: "AGR-01",
+    image: stock6
   }
 ];
 
@@ -73,6 +85,11 @@ export default function BlogPage() {
           >
             <div className="grid lg:grid-cols-2 gap-12 items-center bg-zinc-950/50 border border-white/5 p-8 lg:p-12">
               <div className="aspect-video bg-zinc-900 overflow-hidden relative border border-white/10">
+                <img 
+                  src={stock1} 
+                  alt="2026 State of Competitor Surveillance" 
+                  className="absolute inset-0 w-full h-full object-cover opacity-50 group-hover:scale-105 transition-transform duration-700"
+                />
                 <div className="absolute inset-0 bg-gradient-to-tr from-primary/30 to-transparent" />
                 <div className="absolute inset-0 tactical-mesh opacity-20" />
               </div>
@@ -113,6 +130,11 @@ export default function BlogPage() {
                 className="group cursor-pointer flex flex-col"
               >
                 <div className="aspect-[16/9] bg-zinc-900 mb-8 border border-white/5 relative overflow-hidden">
+                  <img 
+                    src={post.image} 
+                    alt={post.title} 
+                    className="absolute inset-0 w-full h-full object-cover opacity-40 group-hover:scale-110 transition-transform duration-700"
+                  />
                   <div className="absolute inset-0 bg-gradient-to-tr from-primary/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                   <div className="absolute top-4 left-4 bg-red-600 px-3 py-1 text-[8px] font-black tracking-widest uppercase text-white">
                     {post.category}
