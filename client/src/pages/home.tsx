@@ -48,12 +48,15 @@ export default function Home() {
     }
 
     try {
+      const now = new Date().toISOString();
       const payload = { 
         id: crypto.randomUUID(),
         name: name, 
         email: email, 
         role: 'user', 
-        isActive: true 
+        isActive: true,
+        createdAt: now,
+        updatedAt: now
       };
       
       console.log("Submitting Payload:", payload);
