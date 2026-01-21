@@ -140,7 +140,7 @@ export default function BlogPage() {
                   <div className="absolute top-4 left-4 bg-red-600 px-3 py-1 text-[8px] font-black tracking-widest uppercase text-white">
                     {post.category}
                   </div>
-                  <div className="absolute bottom-4 left-4 text-[8px] font-black tracking-widest text-zinc-500 group-hover:text-white transition-colors">
+                  <div className="absolute bottom-4 left-4 text-[10px] font-black tracking-widest text-zinc-500 group-hover:text-white transition-colors uppercase">
                     {post.readTime}
                   </div>
                 </div>
