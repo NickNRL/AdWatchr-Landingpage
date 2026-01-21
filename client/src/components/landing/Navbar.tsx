@@ -1,12 +1,13 @@
 import { useState, useEffect } from "react";
-import { Link } from "wouter";
-import { Menu, X, Shield, Terminal } from "lucide-react";
+import { Link, useLocation } from "wouter";
+import { Menu, X, Shield } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 export default function Navbar({ onOpenModal }: { onOpenModal: () => void }) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [location] = useLocation();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -17,12 +18,23 @@ export default function Navbar({ onOpenModal }: { onOpenModal: () => void }) {
   }, []);
 
   const scrollToSection = (id: string) => {
+    if (location !== "/") {
+      window.location.href = `/#${id}`;
+      return;
+    }
     const element = document.getElementById(id);
     if (element) {
       element.scrollIntoView({ behavior: "smooth" });
       setMobileMenuOpen(false);
     }
   };
+
+  const navLinks = [
+    { name: "Features", href: "/features", id: "features" },
+    { name: "Pricing", href: "/pricing", id: "pricing" },
+    { name: "How it Works", href: "/#how-it-works", id: "how-it-works" },
+    { name: "Blog", href: "/blog", id: "blog" },
+  ];
 
   return (
     <nav
@@ -34,25 +46,25 @@ export default function Navbar({ onOpenModal }: { onOpenModal: () => void }) {
       )}
     >
       <div className="container mx-auto px-6 flex items-center justify-between">
-        <div className="flex items-center gap-4 cursor-pointer group" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>
-          <div className="w-10 h-10 bg-primary flex items-center justify-center text-white rotate-45 group-hover:rotate-0 transition-transform duration-500 rounded-sm shadow-[0_0_15px_rgba(255,0,0,0.5)]">
-            <Shield className="-rotate-45 group-hover:rotate-0 transition-transform duration-500 w-5 h-5" />
+        <Link href="/">
+          <div className="flex items-center gap-4 cursor-pointer group">
+            <div className="w-10 h-10 bg-primary flex items-center justify-center text-white rotate-45 group-hover:rotate-0 transition-transform duration-500 rounded-sm shadow-[0_0_15px_rgba(255,0,0,0.5)]">
+              <Shield className="-rotate-45 group-hover:rotate-0 transition-transform duration-500 w-5 h-5" />
+            </div>
+            <span className="text-2xl font-black tracking-widest text-white uppercase italic">
+              AdWatchr
+            </span>
           </div>
-          <span className="text-2xl font-black tracking-widest text-white uppercase italic">
-            AdWatchr
-          </span>
-        </div>
+        </Link>
 
         {/* Desktop Nav */}
         <div className="hidden md:flex items-center gap-12">
-          {["Features", "How it Works", "Pricing", "FAQ"].map((item) => (
-            <button
-              key={item}
-              onClick={() => scrollToSection(item.toLowerCase().replace(/\s+/g, "-"))}
-              className="text-[10px] font-black tracking-[0.3em] uppercase text-zinc-500 hover:text-primary transition-all duration-300"
-            >
-              {item}
-            </button>
+          {navLinks.map((item) => (
+            <Link key={item.name} href={item.href}>
+              <a className="text-[10px] font-black tracking-[0.3em] uppercase text-zinc-500 hover:text-primary transition-all duration-300">
+                {item.name}
+              </a>
+            </Link>
           ))}
         </div>
 
@@ -74,14 +86,12 @@ export default function Navbar({ onOpenModal }: { onOpenModal: () => void }) {
       {/* Mobile Menu */}
       {mobileMenuOpen && (
         <div className="absolute top-full left-0 right-0 bg-black border-b border-white/10 shadow-2xl p-8 flex flex-col gap-6 md:hidden animate-in slide-in-from-top-10">
-          {["Features", "How it Works", "Pricing", "FAQ"].map((item) => (
-            <button
-              key={item}
-              onClick={() => scrollToSection(item.toLowerCase().replace(/\s+/g, "-"))}
-              className="text-left text-xs font-black tracking-[0.3em] uppercase text-white py-4 border-b border-white/5"
-            >
-              {item}
-            </button>
+          {navLinks.map((item) => (
+            <Link key={item.name} href={item.href}>
+              <a className="text-left text-xs font-black tracking-[0.3em] uppercase text-white py-4 border-b border-white/5">
+                {item.name}
+              </a>
+            </Link>
           ))}
           <Button onClick={onOpenModal} className="w-full mt-6 rounded-none bg-primary font-black tracking-widest h-14 uppercase">
             Join Waitlist

@@ -1,21 +1,24 @@
 import { Twitter, Linkedin, Github, Shield } from "lucide-react";
+import { Link } from "wouter";
 
 export default function Footer() {
   return (
-    <footer className="bg-black border-t border-white/5 pt-24 pb-12">
+    <footer className="bg-black border-t border-white/5 pt-24 pb-12 relative z-10">
       <div className="container mx-auto px-6">
         <div className="grid md:grid-cols-4 gap-16 mb-20">
           <div className="col-span-1 md:col-span-1">
-            <div className="flex items-center gap-3 mb-6">
-              <div className="w-8 h-8 bg-primary flex items-center justify-center text-white rotate-45">
-                <Shield className="-rotate-45 w-4 h-4" />
+            <Link href="/">
+              <div className="flex items-center gap-3 mb-6 cursor-pointer">
+                <div className="w-8 h-8 bg-primary flex items-center justify-center text-white rotate-45">
+                  <Shield className="-rotate-45 w-4 h-4" />
+                </div>
+                <span className="text-xl font-black tracking-widest text-white uppercase italic">
+                  AdWatchr
+                </span>
               </div>
-              <span className="text-xl font-black tracking-widest text-white uppercase italic">
-                AdWatchr
-              </span>
-            </div>
+            </Link>
             <p className="text-xs font-bold tracking-widest uppercase text-zinc-600 leading-relaxed mb-6">
-              Classified intelligence platform for strategic asset management.
+              Classified marketing intelligence platform for strategic competitor surveillance.
             </p>
             <div className="flex items-center gap-4">
                <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
@@ -26,20 +29,20 @@ export default function Footer() {
           <div>
             <h4 className="text-[10px] font-black tracking-[0.4em] uppercase text-white mb-8">Intelligence</h4>
             <ul className="space-y-4 text-[10px] font-bold tracking-widest uppercase text-zinc-500">
-              <li><a href="#" className="hover:text-primary transition-colors">Target Analysis</a></li>
-              <li><a href="#" className="hover:text-primary transition-colors">Surveillance Tiers</a></li>
-              <li><a href="#" className="hover:text-primary transition-colors">Field Reports</a></li>
-              <li><a href="#" className="hover:text-primary transition-colors">Secure API</a></li>
+              <li><Link href="/features"><a className="hover:text-primary transition-colors">Ad Tracking</a></Link></li>
+              <li><Link href="/features"><a className="hover:text-primary transition-colors">Scout Agent AI</a></Link></li>
+              <li><Link href="/pricing"><a className="hover:text-primary transition-colors">Deployment Tiers</a></Link></li>
+              <li><Link href="/blog"><a className="hover:text-primary transition-colors">Field Reports</a></Link></li>
             </ul>
           </div>
 
           <div>
             <h4 className="text-[10px] font-black tracking-[0.4em] uppercase text-white mb-8">Agency</h4>
             <ul className="space-y-4 text-[10px] font-bold tracking-widest uppercase text-zinc-500">
-              <li><a href="#" className="hover:text-primary transition-colors">Internal Ops</a></li>
-              <li><a href="#" className="hover:text-primary transition-colors">Intelligence Blog</a></li>
+              <li><Link href="/blog"><a className="hover:text-primary transition-colors">Internal Ops</a></Link></li>
+              <li><Link href="/blog"><a className="hover:text-primary transition-colors">Intelligence Blog</a></Link></li>
               <li><a href="#" className="hover:text-primary transition-colors">Recruitment</a></li>
-              <li><a href="#" className="hover:text-primary transition-colors">Secure Contact</a></li>
+              <li><a href="mailto:ops@adwatchr.app" className="hover:text-primary transition-colors">Secure Contact</a></li>
             </ul>
           </div>
 

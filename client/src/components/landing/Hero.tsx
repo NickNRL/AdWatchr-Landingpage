@@ -1,16 +1,12 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Crosshair, Lock, ShieldAlert, Zap, Globe, Radar, Play } from "lucide-react";
-import { Card } from "@/components/ui/card";
 import dashboardMock from "@assets/generated_images/adwatchr_premium_marketing_intelligence_dashboard_ui_mockup.png";
 
 export default function Hero({ onOpenModal }: { onOpenModal: () => void }) {
   return (
     <section className="relative pt-32 pb-20 md:pt-48 md:pb-32 overflow-hidden bg-black">
-      {/* Tactical Grid Background */}
       <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:30px_30px] pointer-events-none" />
-      
-      {/* Scanner Effect */}
       <div className="scanner-line opacity-30" />
 
       <div className="container mx-auto px-6 relative z-10">
@@ -26,14 +22,14 @@ export default function Hero({ onOpenModal }: { onOpenModal: () => void }) {
             </div>
             <h1 className="text-5xl md:text-8xl font-black tracking-tighter text-white leading-[0.85] mb-8 uppercase italic">
               Track Every <br />
-              <span className="text-primary not-italic">Competitor.</span>
+              <span className="text-primary not-italic">Competitor Ad.</span>
             </h1>
             <p className="text-lg md:text-xl text-zinc-400 mb-10 max-w-lg leading-relaxed font-light tracking-wide border-l-4 border-red-600 pl-6">
-              Infiltrate competitor ad libraries. Decrypt landing page variants. Neutralize their growth advantage with AI-powered surveillance.
+              Spy on competitor Facebook, Instagram, and TikTok ads in real-time. Uncover their best-performing creatives, funnel strategies, and scaling signals with AI-powered marketing intelligence.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
               <Button size="lg" onClick={onOpenModal} className="text-xs font-black tracking-[0.3em] uppercase rounded-none bg-primary hover:bg-red-700 h-16 px-12 border-b-4 border-red-900 transition-all">
-                Join Waitlist <Crosshair className="ml-3 w-5 h-5" />
+                Access Waitlist <Crosshair className="ml-3 w-5 h-5" />
               </Button>
               <Button size="lg" variant="outline" className="text-xs font-black tracking-[0.3em] uppercase rounded-none border-2 border-white/20 hover:bg-white/10 h-16 px-12">
                 <Play className="mr-3 w-4 h-4 fill-white" /> Watch Intel
@@ -47,7 +43,7 @@ export default function Hero({ onOpenModal }: { onOpenModal: () => void }) {
                </div>
                <div className="flex items-center gap-2">
                  <Globe className="w-4 h-4 text-primary" />
-                 <span>Global Infiltration</span>
+                 <span>AI-Powered Ad Detection</span>
                </div>
             </div>
           </motion.div>
@@ -59,15 +55,12 @@ export default function Hero({ onOpenModal }: { onOpenModal: () => void }) {
             className="relative perspective-1000"
           >
             <div className="relative z-10 p-1 bg-white/5 border border-white/10 shadow-[0_0_60px_rgba(255,0,0,0.15)] rounded-sm group overflow-hidden">
-               {/* Interactive Mockup Container */}
                <div className="relative overflow-hidden cursor-pointer group-hover:scale-[1.01] transition-transform duration-700">
                   <img 
                     src={dashboardMock} 
-                    alt="AdWatchr Premium Dashboard" 
+                    alt="AdWatchr Marketing Intelligence Dashboard - Competitor Ad Library Tracking" 
                     className="w-full h-auto object-cover opacity-90 transition-all duration-700"
                   />
-                  
-                  {/* Interactive Pulse Points */}
                   <div className="absolute top-[30%] left-[20%] w-4 h-4">
                     <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
                     <span className="relative inline-flex rounded-full h-4 w-4 bg-primary/80 border border-white/20"></span>
@@ -76,17 +69,14 @@ export default function Hero({ onOpenModal }: { onOpenModal: () => void }) {
                     <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75 delay-300"></span>
                     <span className="relative inline-flex rounded-full h-4 w-4 bg-primary/80 border border-white/20"></span>
                   </div>
-
                   <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-center justify-center">
                     <div className="bg-primary px-4 py-2 text-[10px] font-black tracking-widest text-white uppercase">Initialize Scout Agent</div>
                   </div>
                </div>
-               
                <div className="absolute top-6 right-6 bg-red-600 px-3 py-1.5 text-[9px] font-black text-white tracking-widest animate-pulse z-30">
                  LIVE SURVEILLANCE
                </div>
             </div>
-            
             <div className="absolute -top-6 -left-6 w-16 h-16 border-t-2 border-l-2 border-red-600 opacity-50" />
             <div className="absolute -bottom-6 -right-6 w-16 h-16 border-b-2 border-r-2 border-red-600 opacity-50" />
           </motion.div>
