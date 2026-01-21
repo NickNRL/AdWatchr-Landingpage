@@ -1,76 +1,76 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Sparkles, Zap, Globe, Search, Layers, Monitor, Activity } from "lucide-react";
-import dashboardMock from "@assets/generated_images/adwatchr_dashboard_ui_mockup.png";
+import { Crosshair, Lock, ShieldAlert, Zap, Globe, Search, Radar } from "lucide-react";
+import dashboardMock from "@assets/generated_images/james_bond_style_intelligence_dashboard_mockup.png";
 
 export default function Hero({ onOpenModal }: { onOpenModal: () => void }) {
   return (
-    <section className="relative pt-32 pb-20 md:pt-48 md:pb-32 overflow-hidden bg-background">
-      {/* Background Glow */}
-      <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-primary/20 rounded-full blur-[120px] pointer-events-none" />
-      <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-secondary/10 rounded-full blur-[120px] pointer-events-none" />
+    <section className="relative pt-32 pb-20 md:pt-48 md:pb-32 overflow-hidden bg-black">
+      {/* Tactical Grid Background */}
+      <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:30px_30px] pointer-events-none" />
+      
+      {/* Scanner Effect */}
+      <div className="scanner-line opacity-30" />
 
       <div className="container mx-auto px-6 relative z-10">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
+            initial={{ opacity: 0, x: -30 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8 }}
           >
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-primary/10 border border-primary/20 text-primary text-xs font-semibold mb-8 rounded-full">
-              <Sparkles className="w-3 h-3" />
-              AI-Powered Marketing Intelligence
+            <div className="inline-flex items-center gap-3 px-4 py-1.5 bg-red-950/30 border border-red-500/40 text-red-500 text-[10px] font-black tracking-[0.3em] uppercase mb-10">
+              <Radar className="w-3 h-3 animate-pulse" />
+              Marketing Signal Intercept: Active
             </div>
-            <h1 className="text-5xl md:text-7xl font-bold tracking-tight text-white leading-[1.1] mb-8">
-              See Every Ad Your <br />
-              <span className="text-gradient">Competitors Launch.</span>
+            <h1 className="text-5xl md:text-8xl font-black tracking-tighter text-white leading-[0.85] mb-8 uppercase italic">
+              Track Every <br />
+              <span className="text-primary not-italic">Competitor.</span>
             </h1>
-            <p className="text-lg md:text-xl text-muted-foreground mb-10 max-w-lg leading-relaxed font-light">
-              Automated surveillance for the modern growth team. Track Facebook & Instagram ads in real-time and discover competitors you never knew existed.
+            <p className="text-lg md:text-xl text-zinc-400 mb-10 max-w-lg leading-relaxed font-light tracking-wide border-l-4 border-red-600 pl-6">
+              Infiltrate competitor ad libraries. Decrypt landing page variants. Neutralize their growth advantage with AI-powered surveillance.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
-              <Button size="lg" onClick={onOpenModal} className="text-base font-semibold rounded-full bg-primary hover:bg-primary/90 h-14 px-10 shadow-lg shadow-primary/20 transition-all">
-                Join the Waitlist <ArrowRight className="ml-2 w-4 h-4" />
+              <Button size="lg" onClick={onOpenModal} className="text-xs font-black tracking-[0.3em] uppercase rounded-none bg-primary hover:bg-red-700 h-16 px-12 border-b-4 border-red-900 transition-all">
+                Join Waitlist <Crosshair className="ml-3 w-5 h-5" />
               </Button>
-              <Button size="lg" variant="outline" className="text-base font-semibold rounded-full border-white/10 hover:bg-white/5 h-14 px-10 backdrop-blur-sm">
-                Watch Demo Video
+              <Button size="lg" variant="outline" className="text-xs font-black tracking-[0.3em] uppercase rounded-none border-2 border-white/20 hover:bg-white/10 h-16 px-12">
+                <Lock className="mr-3 w-4 h-4" /> Secure Demo
               </Button>
             </div>
             
-            <div className="mt-12 flex items-center gap-4 text-sm text-muted-foreground">
-               <div className="flex -space-x-2">
-                 {[1, 2, 3, 4].map((i) => (
-                   <img key={i} src={`https://i.pravatar.cc/100?img=${i + 10}`} className="w-8 h-8 rounded-full border-2 border-background" alt="User" />
-                 ))}
+            <div className="mt-12 flex items-center gap-10 text-[10px] font-black tracking-[0.4em] uppercase text-zinc-600">
+               <div className="flex items-center gap-2">
+                 <Zap className="w-4 h-4 text-primary" />
+                 <span>500+ Operatives</span>
                </div>
-               <p><span className="text-white font-bold">500+</span> marketers already in line</p>
+               <div className="flex items-center gap-2">
+                 <Globe className="w-4 h-4 text-primary" />
+                 <span>Global Infiltration</span>
+               </div>
             </div>
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
+            initial={{ opacity: 0, scale: 0.8, rotate: 2 }}
+            animate={{ opacity: 1, scale: 1, rotate: 0 }}
+            transition={{ duration: 1, ease: "easeOut" }}
             className="relative"
           >
-            <div className="relative z-10 p-2 glass-panel rounded-2xl overflow-hidden marketing-glow">
+            <div className="relative z-10 p-1 bg-white/5 border border-white/10 shadow-[0_0_60px_rgba(255,0,0,0.15)]">
                <img 
                  src={dashboardMock} 
-                 alt="AdWatchr Marketing Dashboard" 
-                 className="w-full h-auto object-cover rounded-xl"
+                 alt="AdWatchr Tactical Dashboard" 
+                 className="w-full h-auto object-cover opacity-90 grayscale-[0.3] hover:grayscale-0 transition-all duration-500"
                />
                
-               {/* Floating Stats */}
-               <div className="absolute top-8 right-8 bg-white/10 backdrop-blur-md border border-white/20 p-4 rounded-xl hidden md:block animate-bounce duration-[4000ms]">
-                 <div className="flex items-center gap-3">
-                    <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
-                    <p className="text-xs font-bold text-white uppercase tracking-wider">New Ad Detected</p>
-                 </div>
+               <div className="absolute top-6 right-6 bg-red-600 px-3 py-1.5 text-[9px] font-black text-white tracking-widest animate-pulse z-30">
+                 LIVE SURVEILLANCE
                </div>
             </div>
             
-            {/* Background Decor */}
-            <div className="absolute -inset-4 bg-gradient-to-tr from-primary/20 to-secondary/20 rounded-3xl blur-2xl -z-10" />
+            <div className="absolute -top-6 -left-6 w-16 h-16 border-t-2 border-l-2 border-red-600 opacity-50" />
+            <div className="absolute -bottom-6 -right-6 w-16 h-16 border-b-2 border-r-2 border-red-600 opacity-50" />
           </motion.div>
         </div>
       </div>

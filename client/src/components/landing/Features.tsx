@@ -1,83 +1,86 @@
 import { motion } from "framer-motion";
-import { Search, Monitor, Layers, Activity, Bell, Database, Cpu, Eye, Target } from "lucide-react";
+import { Target, Radio, Cpu, Activity, Globe, Users, Search, Layers, Monitor, Radar } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 
 const features = [
   {
-    icon: Cpu,
-    title: "Scout Agent AI",
-    description: "Autonomously discover new competitors. Set up missions and let our AI find the advertisers eating your market share.",
-    tag: "AI POWERED"
-  },
-  {
-    icon: Eye,
-    title: "Real-Time Tracking",
-    description: "Our Chrome extension monitors the Meta Ad Library 24/7. Get instant alerts when a new creative goes live.",
-    tag: "AUTOMATED"
-  },
-  {
-    icon: Target,
-    title: "Change Detection",
-    description: "Instantly spot headline tweaks, copy updates, and new image variants. Never miss a strategy shift again.",
-    tag: "PRECISION"
+    icon: Radar,
+    title: "Ad Library Scout",
+    description: "Infiltrate competitor ad libraries across Meta, TikTok, and Google. Capture every variant automatically.",
+    tag: "INTERCEPT"
   },
   {
     icon: Layers,
-    title: "Swipe File Vault",
-    description: "Organize competitor ads into high-converting collections. Build your own library of winning inspiration.",
-    tag: "COLLECTIONS"
+    title: "Funnel Decryption",
+    description: "Automatic archival of competitor landing pages. Detect hidden A/B tests and strategy shifts instantly.",
+    tag: "DECRYPT"
+  },
+  {
+    icon: Cpu,
+    title: "Scout Agent AI",
+    description: "Autonomous intelligence agent that discovers new competitors in your sector while you sleep.",
+    tag: "SIGINT"
   },
   {
     icon: Activity,
-    title: "Trend Analytics",
-    description: "Visualize competitor activity over time. Identify patterns in their most successful and longest-running campaigns.",
-    tag: "DATA INSIGHTS"
+    title: "Spend Surveillance",
+    description: "Advanced triangulation to estimate competitor scaling signals and budget allocation benchmarks.",
+    tag: "ELINT"
   },
   {
-    icon: Bell,
-    title: "Smart Alerts",
-    description: "Custom notifications via email or push. Only get alerted for the competitors and keywords that matter most.",
-    tag: "NOTIFICATIONS"
+    icon: Monitor,
+    title: "Content Intercept",
+    description: "Monitor competitor social deployments and content loops to map their growth blueprint.",
+    tag: "OPS"
+  },
+  {
+    icon: Users,
+    title: "Team Protocol",
+    description: "Secure collaborative environment for growth operatives to share intel and tactical field reports.",
+    tag: "COMM"
   }
 ];
 
 export default function Features() {
   return (
-    <section id="features" className="py-32 bg-background relative">
+    <section id="features" className="py-32 bg-black relative border-y border-white/5">
       <div className="container mx-auto px-6">
-        <div className="text-center max-w-3xl mx-auto mb-24">
-          <h2 className="text-4xl md:text-5xl font-bold mb-6 tracking-tight text-white">Everything You Need to Dominate</h2>
-          <p className="text-xl text-muted-foreground font-light leading-relaxed">
-            The unfair advantage for growth teams. Automated intelligence that works while you sleep.
+        <div className="max-w-4xl mb-24 border-l-4 border-red-600 pl-10">
+          <h2 className="text-4xl md:text-6xl font-black mb-6 tracking-tight">Intelligence Arsenal</h2>
+          <p className="text-xl text-zinc-500 font-light tracking-wide uppercase">
+            Full-spectrum marketing surveillance technology.
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-px bg-white/5 border border-white/5">
           {features.map((feature, index) => (
             <motion.div
               key={index}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.1 }}
             >
-              <Card className="rounded-2xl border-white/5 bg-white/[0.03] h-full hover:bg-white/[0.06] transition-all duration-300 group">
-                <CardHeader className="pt-10">
-                  <div className="flex justify-between items-start mb-6">
-                    <div className="p-3 rounded-xl bg-primary/10 text-primary group-hover:scale-110 transition-transform duration-300">
+              <Card className="rounded-none border-0 bg-black h-full hover:bg-zinc-950 transition-colors duration-500 group relative overflow-hidden">
+                <CardHeader className="pt-16 px-10">
+                  <div className="flex justify-between items-start mb-8">
+                    <div className="p-4 bg-red-950/20 text-red-500 border border-red-500/20 group-hover:bg-red-600 group-hover:text-white transition-all duration-500">
                       <feature.icon className="w-6 h-6" />
                     </div>
-                    <span className="text-[10px] font-bold tracking-widest text-primary/60 uppercase">
+                    <span className="text-[10px] font-black tracking-[0.4em] text-zinc-700 uppercase group-hover:text-red-500 transition-colors">
                       {feature.tag}
                     </span>
                   </div>
-                  <CardTitle className="text-xl font-bold text-white mb-4">{feature.title}</CardTitle>
+                  <CardTitle className="text-xl font-black tracking-widest uppercase mb-4">{feature.title}</CardTitle>
                 </CardHeader>
-                <CardContent className="pb-10">
-                  <CardDescription className="text-sm text-muted-foreground font-light leading-relaxed">
+                <CardContent className="pb-16 px-10">
+                  <CardDescription className="text-sm text-zinc-500 font-light leading-relaxed group-hover:text-zinc-300 transition-colors tracking-wide">
                     {feature.description}
                   </CardDescription>
                 </CardContent>
+                
+                {/* Tactical Corner Decoration */}
+                <div className="absolute top-0 right-0 w-8 h-8 border-t border-r border-transparent group-hover:border-red-500/40 transition-all" />
               </Card>
             </motion.div>
           ))}
