@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Navbar from "@/components/landing/Navbar";
 import Hero from "@/components/landing/Hero";
 import Features from "@/components/landing/Features";
@@ -11,7 +11,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
-import { Loader2, Fingerprint, ShieldCheck, Radar, Search, CheckCircle2, XCircle } from "lucide-react";
+import { Loader2, Fingerprint, Radar, Search, CheckCircle2, XCircle } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 import { createClient } from "@supabase/supabase-js";
@@ -22,6 +22,10 @@ const supabase = createClient(supabaseUrl, supabaseAnonKey);
 
 import dashboardMock from "@assets/image_1769007885700.png";
 import scoutMock from "@assets/image_1769007879379.png";
+
+function cn(...classes: any[]) {
+  return classes.filter(Boolean).join(' ');
+}
 
 export default function Home() {
   const [modalOpen, setModalOpen] = useState(false);
@@ -38,8 +42,6 @@ export default function Home() {
     const name = formData.get("name")?.toString();
     const email = formData.get("email")?.toString();
 
-    console.log("Submitting to waitlist:", { name, email });
-
     if (!name || !email) {
       toast({
         variant: "destructive",
@@ -51,20 +53,11 @@ export default function Home() {
     }
 
     try {
-      const { data, error } = await supabase
+      const { error } = await supabase
         .from("waitlist")
-        .insert({ 
-          name: name, 
-          email: email 
-        })
-        .select();
+        .insert({ name, email });
 
-      if (error) {
-        console.error("Supabase Error Details:", error);
-        throw error;
-      }
-
-      console.log("Submission successful:", data);
+      if (error) throw error;
 
       setModalOpen(false);
       toast({
@@ -72,7 +65,6 @@ export default function Home() {
         description: "Protocol initiated. Welcome to the waitlist.",
       });
     } catch (error: any) {
-      console.error("Catch Error:", error);
       toast({
         variant: "destructive",
         title: "AUTHORIZATION FAILED",
@@ -85,38 +77,14 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-black text-white font-sans selection:bg-primary/40 selection:text-white uppercase-headings relative overflow-x-hidden">
-      {/* Background Layering */}
       <div className="fixed inset-0 pointer-events-none z-0 tactical-mesh opacity-60" />
       <div className="fixed inset-0 pointer-events-none z-0 bg-[radial-gradient(circle_at_20%_30%,rgba(220,38,38,0.1)_0%,transparent_50%)]" />
-      <div className="fixed inset-0 pointer-events-none z-0 bg-[radial-gradient(circle_at_80%_70%,rgba(220,38,38,0.08)_0%,transparent_50%)]" />
-      <div className="fixed inset-0 pointer-events-none z-0 bg-[radial-gradient(circle_at_50%_50%,rgba(220,38,38,0.05)_0%,transparent_70%)]" />
-
-      {/* Floating Tactical Particles */}
-      <div className="fixed inset-0 pointer-events-none z-0">
-        <motion.div 
-          animate={{ 
-            y: [0, -20, 0],
-            opacity: [0.1, 0.2, 0.1] 
-          }}
-          transition={{ duration: 5, repeat: Infinity }}
-          className="absolute top-[20%] left-[15%] w-1 h-20 bg-primary/20 blur-sm"
-        />
-        <motion.div 
-          animate={{ 
-            y: [0, 20, 0],
-            opacity: [0.05, 0.15, 0.05] 
-          }}
-          transition={{ duration: 7, repeat: Infinity, delay: 1 }}
-          className="absolute top-[60%] right-[10%] w-1 h-32 bg-primary/10 blur-sm"
-        />
-      </div>
-
+      
       <Navbar onOpenModal={handleOpenModal} />
       
       <main className="relative z-10">
         <Hero onOpenModal={handleOpenModal} />
         
-        {/* Assets Intelligence / Social Proof */}
         <section className="py-20 border-y border-white/5 bg-zinc-950">
           <div className="container mx-auto px-6 text-center">
             <p className="text-[10px] font-black text-zinc-700 mb-12 uppercase tracking-[0.6em]">Active Market Surveillance Operations</p>
@@ -128,12 +96,11 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Interactive Scout Mission Simulator */}
         <section className="py-32 bg-black relative border-b border-white/5">
           <div className="container mx-auto px-6">
             <div className="grid lg:grid-cols-2 gap-16 items-center mb-24">
               <div className="border-l-4 border-red-600 pl-10">
-                <h2 className="text-4xl md:text-6xl font-black mb-6 tracking-tight">Interactive Scout Agent</h2>
+                <h2 className="text-4xl md:text-6xl font-black mb-6 tracking-tight uppercase italic">Interactive Scout Agent</h2>
                 <p className="text-xl text-zinc-500 font-light tracking-widest uppercase italic">Simulate a competitor infiltration mission below.</p>
               </div>
               <div className="relative group">
@@ -146,18 +113,16 @@ export default function Home() {
               </div>
             </div>
 
-            <ScoutMissionSimulator />
+            <ScoutMissionSimulator setModalOpen={setModalOpen} />
           </div>
         </section>
 
         <Features />
 
-        {/* Tactical Pipeline (How It Works) */}
         <section id="how-it-works" className="py-32 bg-black overflow-hidden relative">
-          <div className="absolute top-0 right-0 w-1/3 h-full bg-red-600/5 blur-[120px] -z-10" />
           <div className="container mx-auto px-6">
             <div className="max-w-4xl mb-24 border-l-4 border-red-600 pl-10">
-               <h2 className="text-4xl md:text-5xl font-black mb-6 tracking-tight">Mission Protocol</h2>
+               <h2 className="text-4xl md:text-5xl font-black mb-6 tracking-tight uppercase italic">Mission Protocol</h2>
                <p className="text-xl text-zinc-500 font-light tracking-widest uppercase">3 steps to market dominance.</p>
             </div>
             
@@ -182,7 +147,6 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Stats Section */}
         <section className="py-32 border-y border-white/5 bg-zinc-950">
           <div className="container mx-auto px-6">
             <div className="grid md:grid-cols-4 gap-12 text-center">
@@ -202,14 +166,12 @@ export default function Home() {
         </section>
 
         <Pricing onOpenModal={handleOpenModal} />
-        
         <FAQ />
         <FooterCTA onOpenModal={handleOpenModal} />
       </main>
       
       <Footer />
 
-      {/* Access Authentication Modal */}
       <Dialog open={modalOpen} onOpenChange={setModalOpen}>
         <DialogContent className="sm:max-w-[450px] bg-black border border-white/10 rounded-none shadow-[0_0_80px_rgba(255,0,0,0.25)] p-12">
           <DialogHeader className="mb-8">
@@ -240,17 +202,39 @@ export default function Home() {
   );
 }
 
-function ScoutMissionSimulator() {
+function ScoutMissionSimulator({ setModalOpen }: { setModalOpen: (open: boolean) => void }) {
   const [missionState, setMissionState] = useState<'idle' | 'scanning' | 'results'>('idle');
   const [foundCompetitors, setFoundCompetitors] = useState<any[]>([]);
+  const [progress, setProgress] = useState(0);
+  const [activeKeyword, setActiveKeyword] = useState("E-commerce");
+
+  const keywords = ["Direct-to-Consumer", "SaaS Solutions", "Subscription Box", "Health & Wellness"];
 
   const startMission = () => {
     setMissionState('scanning');
+    setProgress(0);
+    
+    const interval = setInterval(() => {
+      setProgress(prev => {
+        if (prev >= 100) {
+          clearInterval(interval);
+          return 100;
+        }
+        return prev + 2;
+      });
+    }, 50);
+
+    const keywordInterval = setInterval(() => {
+      setActiveKeyword(keywords[Math.floor(Math.random() * keywords.length)]);
+    }, 600);
+
     setTimeout(() => {
+      clearInterval(keywordInterval);
       setFoundCompetitors([
-        { name: 'bigcommerce', ads: '46 ads', status: 'pending', relevance: '85%' },
-        { name: 'squarespace', ads: '48 ads', status: 'pending', relevance: '72%' },
-        { name: 'shopify', ads: '124 ads', status: 'approved', relevance: '98%' }
+        { name: 'bigcommerce', ads: '46 ads', relevance: '85%', platform: 'Meta' },
+        { name: 'squarespace', ads: '48 ads', relevance: '72%', platform: 'TikTok' },
+        { name: 'shopify', ads: '124 ads', relevance: '98%', platform: 'Meta' },
+        { name: 'klaviyo', ads: '32 ads', relevance: '91%', platform: 'Google' }
       ]);
       setMissionState('results');
     }, 3000);
@@ -258,7 +242,6 @@ function ScoutMissionSimulator() {
 
   return (
     <div className="w-full max-w-4xl mx-auto bg-zinc-950 border border-white/10 p-8 shadow-2xl relative overflow-hidden group">
-      {/* Simulation HUD Decor */}
       <div className="absolute top-0 left-0 w-full h-1 bg-primary/20" />
       <div className="flex items-center justify-between mb-10">
         <div className="flex items-center gap-3">
@@ -273,21 +256,31 @@ function ScoutMissionSimulator() {
         </div>
       </div>
 
-      <div className="min-h-[300px] flex flex-col justify-center items-center gap-8 relative">
+      <div className="min-h-[400px] flex flex-col justify-center items-center gap-8 relative">
         <AnimatePresence mode="wait">
           {missionState === 'idle' && (
             <motion.div 
               key="idle"
-              initial={{ opacity: 0 }} 
-              animate={{ opacity: 1 }} 
-              exit={{ opacity: 0 }}
+              initial={{ opacity: 0, scale: 0.95 }} 
+              animate={{ opacity: 1, scale: 1 }} 
+              exit={{ opacity: 0, scale: 1.05 }}
               className="text-center space-y-8"
             >
-              <h3 className="text-2xl font-black tracking-[0.2em] uppercase italic text-zinc-400">Initialize New Mission</h3>
-              <p className="text-[10px] text-zinc-600 uppercase tracking-widest max-w-md mx-auto">Configure your industry sector and deployment keywords to begin autonomous reconnaissance.</p>
+              <div className="w-24 h-24 bg-red-600/10 border border-red-600/20 mx-auto flex items-center justify-center rounded-full mb-8">
+                <Radar className="w-10 h-10 text-red-600" />
+              </div>
+              <h3 className="text-3xl font-black tracking-[0.2em] uppercase italic text-white">Initialize Recon Mission</h3>
+              <p className="text-[11px] text-zinc-500 uppercase tracking-widest max-w-md mx-auto leading-relaxed font-light">
+                Configure your industry sector and deployment keywords to begin autonomous reconnaissance across Meta, TikTok, and Google libraries.
+              </p>
+              <div className="flex flex-wrap justify-center gap-3 max-w-sm mx-auto">
+                {["E-COMMERCE", "SAAS", "DTC", "RETAIL"].map(tag => (
+                  <span key={tag} className="text-[8px] font-black px-3 py-1 bg-zinc-900 border border-white/5 text-zinc-600 tracking-widest">{tag}</span>
+                ))}
+              </div>
               <Button 
                 onClick={startMission}
-                className="rounded-none bg-primary hover:bg-red-700 h-16 px-12 font-black uppercase tracking-[0.3em] text-[10px]"
+                className="rounded-none bg-primary hover:bg-red-700 h-20 px-16 font-black uppercase tracking-[0.4em] text-[10px] border-b-4 border-red-900 active:translate-y-1 active:border-b-0 transition-all mt-8"
               >
                 Launch Scout Agent
               </Button>
@@ -300,25 +293,38 @@ function ScoutMissionSimulator() {
               initial={{ opacity: 0 }} 
               animate={{ opacity: 1 }} 
               exit={{ opacity: 0 }}
-              className="w-full max-w-md space-y-6"
+              className="w-full max-w-md space-y-10"
             >
-              <div className="space-y-2">
-                <div className="flex justify-between text-[10px] font-black tracking-widest text-zinc-500 uppercase">
-                  <span>Infiltrating Meta Ad Library...</span>
-                  <span>74%</span>
+              <div className="space-y-4">
+                <div className="flex justify-between text-[10px] font-black tracking-widest text-zinc-400 uppercase">
+                  <span className="flex items-center gap-2">
+                    <Loader2 className="w-3 h-3 animate-spin text-primary" />
+                    Bypassing Ad Library Security...
+                  </span>
+                  <span className="text-primary">{progress}%</span>
                 </div>
-                <div className="w-full h-1 bg-zinc-900 overflow-hidden">
+                <div className="w-full h-1.5 bg-zinc-900 overflow-hidden relative">
                   <motion.div 
-                    initial={{ x: '-100%' }}
-                    animate={{ x: '0%' }}
-                    transition={{ duration: 3 }}
                     className="h-full bg-primary"
+                    animate={{ width: `${progress}%` }}
+                    transition={{ ease: "linear" }}
                   />
+                  <div className="absolute inset-0 tactical-mesh opacity-50" />
                 </div>
               </div>
-              <div className="flex items-center gap-4 py-4 border-y border-white/5 opacity-50">
-                <Search className="w-4 h-4 text-primary animate-pulse" />
-                <span className="text-[10px] font-bold tracking-[0.2em] uppercase text-zinc-400 italic">Scanning: E-commerce & Retail Competitors...</span>
+              <div className="grid grid-cols-2 gap-4">
+                <div className="p-4 bg-zinc-900/50 border border-white/5">
+                  <p className="text-[8px] text-zinc-600 uppercase font-black tracking-widest mb-2">Active Node</p>
+                  <p className="text-[10px] text-white font-black tracking-widest uppercase italic">{activeKeyword}</p>
+                </div>
+                <div className="p-4 bg-zinc-900/50 border border-white/5">
+                  <p className="text-[8px] text-zinc-600 uppercase font-black tracking-widest mb-2">Protocol</p>
+                  <p className="text-[10px] text-white font-black tracking-widest uppercase italic">{activeKeyword}</p>
+                </div>
+              </div>
+              <div className="flex items-center gap-4 py-6 border-y border-white/10">
+                <div className="w-2 h-2 rounded-full bg-red-600 animate-ping" />
+                <span className="text-[10px] font-bold tracking-[0.2em] uppercase text-zinc-400 italic">Intercepting encrypted data streams...</span>
               </div>
             </motion.div>
           )}
@@ -326,63 +332,59 @@ function ScoutMissionSimulator() {
           {missionState === 'results' && (
             <motion.div 
               key="results"
-              initial={{ opacity: 0 }} 
-              animate={{ opacity: 1 }}
-              className="w-full space-y-4"
+              initial={{ opacity: 0, y: 20 }} 
+              animate={{ opacity: 1, y: 0 }}
+              className="w-full space-y-6"
             >
-              <div className="flex justify-between items-end mb-8 border-b border-white/10 pb-4">
+              <div className="flex justify-between items-end mb-8 border-b border-white/10 pb-6">
                 <div>
-                   <h4 className="text-xl font-black tracking-widest uppercase italic">E-commerce Competitors</h4>
-                   <p className="text-[8px] text-zinc-500 font-bold tracking-[0.2em] uppercase mt-1">3 keywords • 8 discovered • 0 tracked</p>
+                   <h4 className="text-2xl font-black tracking-widest uppercase italic text-white">Intel Briefing Secured</h4>
+                   <p className="text-[9px] text-primary font-bold tracking-[0.2em] uppercase mt-2">4 SECTORS ANALYZED • 12 SIGNALS INTERCEPTED • 100% SUCCESS</p>
                 </div>
-                <Button variant="ghost" className="text-[10px] font-black tracking-widest uppercase text-zinc-500" onClick={() => setMissionState('idle')}>Reset Mission</Button>
+                <Button variant="outline" className="rounded-none border-white/10 text-[10px] font-black tracking-widest uppercase text-zinc-500 hover:text-white" onClick={() => setMissionState('idle')}>New Mission</Button>
               </div>
-              
               <div className="grid gap-4">
                 {foundCompetitors.map((comp, i) => (
                   <motion.div 
                     key={comp.name}
                     initial={{ x: -20, opacity: 0 }}
                     animate={{ x: 0, opacity: 1 }}
-                    transition={{ delay: i * 0.1 }}
-                    className="flex items-center justify-between p-6 bg-white/5 border border-white/5 hover:border-red-600/30 transition-all group/item"
+                    transition={{ delay: i * 0.15 }}
+                    className="flex items-center justify-between p-5 bg-zinc-900/50 border border-white/5 hover:border-red-600/30 hover:bg-zinc-900 transition-all group/item relative overflow-hidden"
                   >
                     <div className="flex items-center gap-6">
-                      <div className="w-12 h-12 bg-zinc-900 flex items-center justify-center text-xs font-black text-zinc-500 uppercase">
-                        {comp.relevance.replace('%', '')}
+                      <div className="w-14 h-14 bg-black border border-white/5 flex flex-col items-center justify-center text-center">
+                        <span className="text-[8px] font-black text-zinc-600 uppercase">Match</span>
+                        <span className="text-xs font-black text-primary italic">{comp.relevance}</span>
                       </div>
                       <div>
-                        <div className="flex items-center gap-2">
-                          <span className="font-black uppercase tracking-widest text-white">{comp.name}</span>
-                          <span className="text-[8px] text-zinc-600 font-bold uppercase tracking-widest italic">{comp.ads} • {comp.status}</span>
+                        <div className="flex items-center gap-3">
+                          <span className="font-black uppercase tracking-[0.2em] text-white text-sm">{comp.name}</span>
+                          <span className="text-[9px] bg-red-950/50 text-red-500 px-2 py-0.5 border border-red-900/50 font-black uppercase tracking-widest">{comp.platform}</span>
                         </div>
-                        <p className="text-[9px] text-zinc-500 mt-1 uppercase tracking-wider font-light italic">Found via keyword search with {comp.relevance} relevance.</p>
+                        <div className="flex items-center gap-3 mt-2">
+                           <span className="text-[9px] text-zinc-500 font-bold uppercase tracking-widest">{comp.ads} ACTIVE</span>
+                           <span className="w-1 h-1 bg-zinc-800 rounded-full" />
+                           <span className="text-[9px] text-zinc-600 font-bold uppercase tracking-widest italic">Signal: SCALE</span>
+                        </div>
                       </div>
                     </div>
-                    <div className="flex gap-2">
-                      <button className="p-2 border border-white/10 hover:bg-primary hover:border-primary transition-colors">
-                        <CheckCircle2 className="w-4 h-4" />
-                      </button>
-                      <button className="p-2 border border-white/10 hover:bg-zinc-800 transition-colors">
-                        <XCircle className="w-4 h-4" />
-                      </button>
-                    </div>
+                    <Button size="sm" className="bg-red-600 hover:bg-red-700 rounded-none h-10 px-4 text-[9px] font-black uppercase tracking-widest" onClick={() => setModalOpen(true)}>
+                      Decrypt Intel
+                    </Button>
                   </motion.div>
                 ))}
+              </div>
+              <div className="pt-6 text-center">
+                <Button onClick={() => setModalOpen(true)} className="rounded-none bg-primary hover:bg-red-700 h-16 px-12 font-black uppercase tracking-[0.3em] text-[10px]">
+                  Unlock Full Dashboard Access
+                </Button>
               </div>
             </motion.div>
           )}
         </AnimatePresence>
       </div>
-
-      {/* Decorative Tech Grid */}
-      <div className="absolute bottom-4 right-4 text-[6px] font-black text-zinc-800 tracking-[1em] uppercase pointer-events-none">
-        00-A // TACTICAL OVERLAY // PRIVA-BETA
-      </div>
+      <div className="absolute bottom-4 left-4 text-[6px] font-black text-zinc-800 tracking-[1em] uppercase pointer-events-none">00-A // TACTICAL OVERLAY // V4.2.0-STABLE</div>
     </div>
   );
-}
-
-function cn(...classes: any[]) {
-  return classes.filter(Boolean).join(' ');
 }
