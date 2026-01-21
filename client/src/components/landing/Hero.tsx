@@ -18,32 +18,32 @@ export default function Hero({ onOpenModal }: { onOpenModal: () => void }) {
           >
             <div className="inline-flex items-center gap-3 px-4 py-1.5 bg-red-950/30 border border-red-500/40 text-red-500 text-[10px] font-black tracking-[0.3em] uppercase mb-10">
               <Radar className="w-3 h-3 animate-pulse" />
-              Intelligence Protocol: Active
+              Phase 1 Launch: Ad Library Intelligence
             </div>
             <h1 className="text-5xl md:text-8xl font-black tracking-tighter text-white leading-[0.85] mb-8 uppercase italic">
-              Track Every <br />
+              Intercept Every <br />
               <span className="text-primary not-italic">Competitor Ad.</span>
             </h1>
             <p className="text-lg md:text-xl text-zinc-400 mb-10 max-w-lg leading-relaxed font-light tracking-wide border-l-4 border-red-600 pl-6">
-              Spy on competitor Facebook, Instagram, and TikTok ads in real-time. Uncover their best-performing creatives, funnel strategies, and scaling signals with AI-powered marketing intelligence.
+              Launching with full-spectrum ad surveillance. Monitor competitor creatives in real-time. Full marketing intelligence expansion—including landing pages and content tracking—incoming soon.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
               <Button size="lg" onClick={onOpenModal} className="text-xs font-black tracking-[0.3em] uppercase rounded-none bg-primary hover:bg-red-700 h-16 px-12 border-b-4 border-red-900 transition-all">
-                Access Waitlist <Crosshair className="ml-3 w-5 h-5" />
+                Join Beta Waitlist <Crosshair className="ml-3 w-5 h-5" />
               </Button>
               <Button size="lg" variant="outline" className="text-xs font-black tracking-[0.3em] uppercase rounded-none border-2 border-white/20 hover:bg-white/10 h-16 px-12">
-                <Play className="mr-3 w-4 h-4 fill-white" /> Watch Intel
+                <Play className="mr-3 w-4 h-4 fill-white" /> Phase 1 Demo
               </Button>
             </div>
             
             <div className="mt-12 flex items-center gap-10 text-[10px] font-black tracking-[0.4em] uppercase text-zinc-600">
                <div className="flex items-center gap-2">
                  <Zap className="w-4 h-4 text-primary" />
-                 <span>500+ Users on Waitlist</span>
+                 <span>500+ Early Access Users</span>
                </div>
                <div className="flex items-center gap-2">
                  <Globe className="w-4 h-4 text-primary" />
-                 <span>AI-Powered Ad Detection</span>
+                 <span>AI-Powered Intercept</span>
                </div>
             </div>
           </motion.div>
@@ -70,11 +70,11 @@ export default function Hero({ onOpenModal }: { onOpenModal: () => void }) {
                     <span className="relative inline-flex rounded-full h-4 w-4 bg-primary/80 border border-white/20"></span>
                   </div>
                   <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-center justify-center">
-                    <div className="bg-primary px-4 py-2 text-[10px] font-black tracking-widest text-white uppercase">Initialize Scout Agent</div>
+                    <div className="bg-primary px-4 py-2 text-[10px] font-black tracking-widest text-white uppercase">Initialize Ad Scout</div>
                   </div>
                </div>
                <div className="absolute top-6 right-6 bg-red-600 px-3 py-1.5 text-[9px] font-black text-white tracking-widest animate-pulse z-30">
-                 LIVE SURVEILLANCE
+                 PHASE 1: LIVE SURVEILLANCE
                </div>
             </div>
             <div className="absolute -top-6 -left-6 w-16 h-16 border-t-2 border-l-2 border-red-600 opacity-50" />
