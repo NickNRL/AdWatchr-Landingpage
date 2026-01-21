@@ -55,13 +55,13 @@ export default function Pricing({ onOpenModal }: { onOpenModal: () => void }) {
   return (
     <section id="pricing" className="py-32 bg-black">
       <div className="container mx-auto px-6">
-        <div className="text-center max-w-3xl mx-auto mb-24">
+        <div className="text-center max-w-3xl mx-auto mb-24 border-b-4 border-red-600 pb-10">
           <div className="inline-block bg-red-600 text-white text-[10px] font-black px-4 py-1.5 uppercase tracking-[0.4em] mb-8 shadow-[0_0_15px_rgba(255,0,0,0.3)]">
             Authorization Protocol
           </div>
-          <h2 className="text-4xl md:text-6xl font-black mb-6 tracking-tight">Deployment Tiers</h2>
+          <h2 className="text-4xl md:text-6xl font-black mb-6 tracking-tight italic uppercase">Access Tiers</h2>
           <p className="text-xl text-zinc-500 font-light tracking-widest uppercase">
-            Select your level of tactical clearance.
+            Strategic membership sequence is now active.
           </p>
         </div>
 

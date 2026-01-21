@@ -18,13 +18,13 @@ export default function Hero({ onOpenModal }: { onOpenModal: () => void }) {
           >
             <div className="inline-flex items-center gap-3 px-4 py-1.5 bg-red-950/30 border border-red-500/40 text-red-500 text-[10px] font-black tracking-[0.3em] uppercase mb-10">
               <Radar className="w-3 h-3 animate-pulse" />
-              Phase 1: Market Intelligence Engine
+              Intelligence Access: Initializing
             </div>
             <h1 className="text-4xl md:text-6xl lg:text-7xl font-black tracking-tighter text-white leading-[0.85] mb-8 uppercase italic">
-              Analyze Every <br />
-              <span className="text-primary not-italic">Competitor Move.</span>
+              Scale Your <br />
+              <span className="text-primary not-italic">Market Edge.</span>
             </h1>
-            <p className="text-lg md:text-xl text-zinc-400 mb-10 max-w-lg leading-relaxed font-light tracking-wide border-l-4 border-red-600 pl-6">
+            <p className="text-lg md:text-xl text-zinc-400 mb-10 max-w-lg leading-relaxed font-light tracking-wide mx-auto lg:mx-0 border-l-4 border-red-600 pl-6">
               Gain a clear competitive advantage with real-time ad tracking and strategic insights. Start with full-spectrum ad monitoring, and unlock landing page and content analytics as we expand.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
@@ -54,7 +54,7 @@ export default function Hero({ onOpenModal }: { onOpenModal: () => void }) {
             transition={{ duration: 1, ease: "easeOut" }}
             className="relative perspective-1000"
           >
-            <div className="relative z-10 p-1 bg-white/5 border border-white/10 shadow-[0_0_60px_rgba(255,0,0,0.15)] rounded-sm group overflow-hidden">
+            <div className="relative z-10 p-1 bg-white/5 border border-white/10 shadow-[0_0_60px_rgba(255,0,0,0.15)] rounded-sm group overflow-hidden max-w-xl mx-auto lg:mx-0">
                <div className="relative overflow-hidden cursor-pointer group-hover:scale-[1.01] transition-transform duration-700">
                   <img 
                     src={dashboardMock} 
