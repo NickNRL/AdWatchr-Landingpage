@@ -32,24 +32,24 @@ export default function FooterCTA({ onOpenModal }: { onOpenModal: () => void }) 
             <div className="w-16 h-1 bg-white mb-2" />
           </div>
           <h2 className="text-5xl md:text-7xl font-black mb-8 tracking-tighter uppercase italic">
-            Zero Hour <br />Is Approaching.
+            Early Access <br />Is Now Active.
           </h2>
           <p className="text-xl font-light tracking-widest text-white/80 mb-12 max-w-2xl mx-auto uppercase">
-            Join the elite circle of market intelligence. Final recruitment phase active.
+            Join the elite circle of marketing intelligence. Priority membership phase is currently active.
           </p>
 
           {!submitted ? (
             <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-0 justify-center max-w-xl mx-auto border-4 border-black/20 p-2 bg-black/10 backdrop-blur-sm">
               <Input 
                 type="email" 
-                placeholder="OPERATIVE EMAIL" 
+                placeholder="BUSINESS EMAIL" 
                 className="bg-transparent border-0 text-white placeholder:text-white/50 h-14 rounded-none px-6 focus-visible:ring-0 text-sm font-bold tracking-widest uppercase"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
               />
               <Button type="submit" size="lg" className="h-14 px-10 rounded-none text-xs font-black uppercase tracking-[0.3em] bg-black hover:bg-zinc-900 text-white border-0 shrink-0">
-                Initiate Protocol <Terminal className="ml-3 w-4 h-4" />
+                Request Access <Terminal className="ml-3 w-4 h-4" />
               </Button>
             </form>
           ) : (
@@ -64,7 +64,7 @@ export default function FooterCTA({ onOpenModal }: { onOpenModal: () => void }) 
           )}
           
           <p className="mt-10 text-[10px] font-black tracking-[0.4em] uppercase text-white/60">
-            Encrypted End-to-End. No Trace Left Behind.
+            Secure Infrastructure. Verified Intelligence.
           </p>
         </div>
       </div>
