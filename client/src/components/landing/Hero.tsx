@@ -22,7 +22,7 @@ export default function Hero({ onOpenModal }: { onOpenModal: () => void }) {
             </div>
             <h1 className="text-4xl md:text-6xl lg:text-7xl font-black tracking-tighter text-white leading-[0.9] mb-8 uppercase italic">
               Intercept Every <br />
-              <span className="text-primary not-italic">Competitor Ad.</span>
+              <span className="text-primary not-italic">Competitor Move.</span>
             </h1>
             <p className="text-lg md:text-xl text-zinc-400 mb-10 max-w-lg leading-relaxed font-light tracking-wide border-l-4 border-red-600 pl-6">
               Launching with full-spectrum ad surveillance. Monitor competitor creatives in real-time. Full marketing intelligence expansion—including landing pages and content tracking—incoming soon.
