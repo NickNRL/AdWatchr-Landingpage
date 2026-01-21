@@ -43,36 +43,36 @@
 }
 
 :root {
-  /* Restored James Bond "007" Intelligence Theme: Black, Red, White */
-  --background: 0 0% 0%; /* Deep Black */
-  --foreground: 0 0% 100%; /* Pure White */
+  /* Marketing Intelligence Theme: Sophisticated Slate & Electric Blue */
+  --background: 222 47% 4%; /* Near black but with depth */
+  --foreground: 210 40% 98%;
 
-  --card: 0 0% 5%; /* Very Dark Grey */
-  --card-foreground: 0 0% 100%;
+  --card: 222 47% 7%;
+  --card-foreground: 210 40% 98%;
 
-  --popover: 0 0% 5%;
-  --popover-foreground: 0 0% 100%;
+  --popover: 222 47% 7%;
+  --popover-foreground: 210 40% 98%;
 
-  --primary: 0 100% 50%; /* Pure Red */
-  --primary-foreground: 0 0% 100%;
+  --primary: 217 91% 60%; /* Electric Blue - Marketing focus */
+  --primary-foreground: 210 40% 98%;
 
-  --secondary: 0 0% 15%; /* Dark Slate/Grey */
-  --secondary-foreground: 0 0% 100%;
+  --secondary: 199 89% 48%; /* Cyan accent */
+  --secondary-foreground: 210 40% 98%;
 
-  --muted: 0 0% 10%;
-  --muted-foreground: 0 0% 60%;
+  --muted: 222 47% 12%;
+  --muted-foreground: 215 20% 65%;
 
-  --accent: 0 100% 40%; /* Darker Red */
-  --accent-foreground: 0 0% 100%;
+  --accent: 217 91% 60%;
+  --accent-foreground: 210 40% 98%;
 
-  --destructive: 0 100% 50%;
-  --destructive-foreground: 0 0% 100%;
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 210 40% 98%;
 
-  --border: 0 0% 15%;
-  --input: 0 0% 15%;
-  --ring: 0 100% 50%;
+  --border: 217 32% 14%;
+  --input: 217 32% 14%;
+  --ring: 217 91% 60%;
 
-  --radius: 0.25rem; /* Tactical sharper corners */
+  --radius: 0.75rem; /* Softer, more modern SaaS feel */
 }
 
 @layer base {
@@ -83,18 +83,18 @@
     @apply font-sans antialiased bg-background text-foreground;
   }
   h1, h2, h3, h4, h5, h6 {
-    @apply font-heading tracking-tighter uppercase;
+    @apply font-heading tracking-tight;
   }
 }
 
 @layer utilities {
   .text-gradient {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-white via-red-500 to-white;
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary via-secondary to-primary;
   }
   .glass-panel {
-    @apply bg-black/40 backdrop-blur-xl border border-white/10 shadow-2xl;
+    @apply bg-white/5 backdrop-blur-xl border border-white/10 shadow-2xl;
   }
-  .tactical-border {
-    @apply border-l-4 border-primary pl-4;
+  .marketing-glow {
+    box-shadow: 0 0 30px rgba(59, 130, 246, 0.1);
   }
 }

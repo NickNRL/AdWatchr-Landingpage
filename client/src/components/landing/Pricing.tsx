@@ -7,7 +7,7 @@ const plans = [
   {
     name: "Free",
     price: "0",
-    description: "Basic competitor monitoring.",
+    description: "Perfect for getting started.",
     features: [
       "3 Competitors",
       "Basic Change Detection",
@@ -39,10 +39,10 @@ const plans = [
     description: "One-time payment.",
     features: [
       "Everything in Pro",
-      "Lifetime Updates",
+      "Lifetime Access & Updates",
       "Custom Scout Missions",
+      "Early Access to Features",
       "API Access",
-      "White-label Exports",
       "Dedicated Support"
     ],
     highlight: false,
@@ -53,19 +53,16 @@ const plans = [
 
 export default function Pricing({ onOpenModal }: { onOpenModal: () => void }) {
   return (
-    <section id="pricing" className="py-32 bg-black">
+    <section id="pricing" className="py-32 bg-background relative">
       <div className="container mx-auto px-6">
         <div className="text-center max-w-3xl mx-auto mb-24">
-          <div className="inline-block bg-red-600 text-white text-[10px] font-bold px-3 py-1 uppercase tracking-[0.3em] mb-6">
-            Deployment Tiers
-          </div>
-          <h2 className="text-4xl md:text-5xl font-black mb-6 tracking-tight">Simple Pricing</h2>
-          <p className="text-xl text-muted-foreground font-light tracking-wide">
-            Start free, upgrade when you need more.
+          <h2 className="text-4xl md:text-5xl font-bold mb-6 tracking-tight text-white">Simple, Transparent Pricing</h2>
+          <p className="text-xl text-muted-foreground font-light">
+            Start monitoring today. No hidden fees, cancel anytime.
           </p>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-px bg-white/10 border border-white/10 max-w-6xl mx-auto">
+        <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
           {plans.map((plan, index) => (
             <motion.div
               key={index}
@@ -73,33 +70,32 @@ export default function Pricing({ onOpenModal }: { onOpenModal: () => void }) {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.1 }}
-              className="relative"
             >
-              <Card className={`h-full flex flex-col rounded-none border-0 bg-zinc-950 hover:bg-black transition-all duration-500 ${plan.highlight ? 'ring-2 ring-primary z-10 shadow-[0_0_50px_rgba(255,0,0,0.1)]' : ''}`}>
+              <Card className={`h-full flex flex-col rounded-3xl border-white/5 bg-white/[0.03] hover:bg-white/[0.05] transition-all duration-300 ${plan.highlight ? 'ring-2 ring-primary bg-white/[0.06] shadow-2xl shadow-primary/20 scale-105' : ''}`}>
                 <CardHeader className="text-center pt-12 pb-8">
-                  <h3 className="text-xs font-bold tracking-[0.4em] uppercase text-zinc-500 mb-4">{plan.name}</h3>
+                  <h3 className="text-sm font-semibold text-muted-foreground uppercase tracking-widest mb-4">{plan.name}</h3>
                   <div className="flex items-baseline justify-center gap-1">
-                    <span className="text-5xl font-black text-white italic">${plan.price}</span>
-                    <span className="text-[10px] font-bold text-zinc-600 uppercase tracking-widest">{plan.isOneTime ? 'once' : '/mo'}</span>
+                    <span className="text-5xl font-bold text-white">${plan.price}</span>
+                    <span className="text-sm font-medium text-muted-foreground">{plan.isOneTime ? '' : '/mo'}</span>
                   </div>
-                  <p className="text-[10px] font-bold text-primary mt-4 tracking-widest uppercase">{plan.description}</p>
+                  <p className="text-sm text-primary font-medium mt-4">{plan.description}</p>
                 </CardHeader>
-                <CardContent className="flex-1 px-10">
-                  <ul className="space-y-6 mt-8">
+                <CardContent className="flex-1 px-8">
+                  <ul className="space-y-4 mt-6">
                     {plan.features.map((feature, i) => (
-                      <li key={i} className="flex items-center gap-4 text-[11px] font-bold tracking-widest uppercase text-zinc-400">
-                        <Check className="w-3 h-3 text-red-600 shrink-0" />
+                      <li key={i} className="flex items-start gap-3 text-sm text-muted-foreground">
+                        <Check className="w-4 h-4 text-primary shrink-0 mt-0.5" />
                         <span>{feature}</span>
                       </li>
                     ))}
                   </ul>
                 </CardContent>
-                <CardFooter className="p-10">
+                <CardFooter className="p-8">
                   <Button 
                     onClick={onOpenModal}
-                    className={`w-full rounded-none h-14 font-black uppercase tracking-[0.2em] text-xs ${plan.highlight ? 'bg-primary hover:bg-red-700 text-white' : 'bg-zinc-900 hover:bg-zinc-800 text-white border border-white/10'}`}
+                    className={`w-full rounded-full h-12 font-bold transition-all ${plan.highlight ? 'bg-primary hover:bg-primary/90 text-white' : 'bg-white/5 hover:bg-white/10 text-white'}`}
                   >
-                    {plan.highlight ? <span className="flex items-center gap-2"><Zap className="w-4 h-4" /> {plan.cta}</span> : plan.cta}
+                    {plan.cta}
                   </Button>
                 </CardFooter>
               </Card>
