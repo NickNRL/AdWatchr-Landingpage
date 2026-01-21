@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Crosshair, Lock, ShieldAlert, Zap, Globe, Radar, Play } from "lucide-react";
-import dashboardMock from "@assets/image_1768992314166.png";
+import dashboardMock from "@assets/image_1769007885700.png";
 
 export default function Hero({ onOpenModal }: { onOpenModal: () => void }) {
   const [headlineIndex, setHeadlineIndex] = useState(0);

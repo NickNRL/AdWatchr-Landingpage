@@ -20,6 +20,9 @@ const supabaseUrl = "https://acgplrciphidshndqxdp.supabase.co";
 const supabaseAnonKey = "sb_publishable_ANc4RiBBCqwL-5dljACELw_AiiYjaNK";
 const supabase = createClient(supabaseUrl, supabaseAnonKey);
 
+import dashboardMock from "@assets/image_1769007885700.png";
+import scoutMock from "@assets/image_1769007879379.png";
+
 export default function Home() {
   const [modalOpen, setModalOpen] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -128,9 +131,19 @@ export default function Home() {
         {/* Interactive Scout Mission Simulator */}
         <section className="py-32 bg-black relative border-b border-white/5">
           <div className="container mx-auto px-6">
-            <div className="max-w-4xl mb-24 border-l-4 border-red-600 pl-10">
-               <h2 className="text-4xl md:text-6xl font-black mb-6 tracking-tight">Interactive Scout Agent</h2>
-               <p className="text-xl text-zinc-500 font-light tracking-widest uppercase italic">Simulate a competitor infiltration mission below.</p>
+            <div className="grid lg:grid-cols-2 gap-16 items-center mb-24">
+              <div className="border-l-4 border-red-600 pl-10">
+                <h2 className="text-4xl md:text-6xl font-black mb-6 tracking-tight">Interactive Scout Agent</h2>
+                <p className="text-xl text-zinc-500 font-light tracking-widest uppercase italic">Simulate a competitor infiltration mission below.</p>
+              </div>
+              <div className="relative group">
+                <div className="absolute inset-0 bg-red-600/10 blur-2xl group-hover:bg-red-600/20 transition-all duration-700" />
+                <img 
+                  src={scoutMock} 
+                  alt="Scout Agent AI Infiltration Interface" 
+                  className="relative z-10 w-full rounded-sm border border-white/10 shadow-2xl"
+                />
+              </div>
             </div>
 
             <ScoutMissionSimulator />
