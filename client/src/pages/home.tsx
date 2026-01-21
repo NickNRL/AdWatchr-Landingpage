@@ -60,11 +60,16 @@ export default function Home() {
 
       const { data, error } = await supabase
         .from("User")
-        .insert([payload])
+        .insert(payload)
         .select();
 
       if (error) {
-        console.error("Supabase Error:", error);
+        console.error("Supabase Error Details:", {
+          message: error.message,
+          code: error.code,
+          details: error.details,
+          hint: error.details
+        });
         throw error;
       }
 
