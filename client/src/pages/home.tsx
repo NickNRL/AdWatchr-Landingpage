@@ -37,11 +37,32 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen bg-black text-white font-sans selection:bg-primary/40 selection:text-white uppercase-headings relative">
+    <div className="min-h-screen bg-black text-white font-sans selection:bg-primary/40 selection:text-white uppercase-headings relative overflow-x-hidden">
       {/* Background Layering */}
-      <div className="fixed inset-0 pointer-events-none z-0 tactical-mesh opacity-40" />
-      <div className="fixed inset-0 pointer-events-none z-0 bg-[radial-gradient(circle_at_20%_30%,rgba(220,38,38,0.05)_0%,transparent_50%)]" />
-      <div className="fixed inset-0 pointer-events-none z-0 bg-[radial-gradient(circle_at_80%_70%,rgba(220,38,38,0.03)_0%,transparent_50%)]" />
+      <div className="fixed inset-0 pointer-events-none z-0 tactical-mesh opacity-60" />
+      <div className="fixed inset-0 pointer-events-none z-0 bg-[radial-gradient(circle_at_20%_30%,rgba(220,38,38,0.1)_0%,transparent_50%)]" />
+      <div className="fixed inset-0 pointer-events-none z-0 bg-[radial-gradient(circle_at_80%_70%,rgba(220,38,38,0.08)_0%,transparent_50%)]" />
+      <div className="fixed inset-0 pointer-events-none z-0 bg-[radial-gradient(circle_at_50%_50%,rgba(220,38,38,0.05)_0%,transparent_70%)]" />
+
+      {/* Floating Tactical Particles */}
+      <div className="fixed inset-0 pointer-events-none z-0">
+        <motion.div 
+          animate={{ 
+            y: [0, -20, 0],
+            opacity: [0.1, 0.2, 0.1] 
+          }}
+          transition={{ duration: 5, repeat: Infinity }}
+          className="absolute top-[20%] left-[15%] w-1 h-20 bg-primary/20 blur-sm"
+        />
+        <motion.div 
+          animate={{ 
+            y: [0, 20, 0],
+            opacity: [0.05, 0.15, 0.05] 
+          }}
+          transition={{ duration: 7, repeat: Infinity, delay: 1 }}
+          className="absolute top-[60%] right-[10%] w-1 h-32 bg-primary/10 blur-sm"
+        />
+      </div>
 
       <Navbar onOpenModal={handleOpenModal} />
       
