@@ -89,6 +89,8 @@ export default function BlogPage() {
                   <ul className="space-y-3">
                     <li><a href="https://adwatchr.app" className="text-[10px] font-black tracking-widest text-red-600/60 hover:text-red-600 transition-colors uppercase italic underline decoration-red-600/30">AdWatchr Main Platform</a></li>
                     <li><a href="https://replit.com/@replit/AdWatchr-Landing" className="text-[10px] font-black tracking-widest text-red-600/60 hover:text-red-600 transition-colors uppercase italic underline decoration-red-600/30">Intelligence Node Beta</a></li>
+                    <li><a href="https://www.reddit.com/r/marketing/" target="_blank" rel="noopener" className="text-[10px] font-black tracking-widest text-red-600/60 hover:text-red-600 transition-colors uppercase italic underline decoration-red-600/30">r/Marketing Intel Community</a></li>
+                    <li><a href="https://www.reddit.com/r/advertising/" target="_blank" rel="noopener" className="text-[10px] font-black tracking-widest text-red-600/60 hover:text-red-600 transition-colors uppercase italic underline decoration-red-600/30">r/Advertising Strategy Hub</a></li>
                   </ul>
                 </div>
               </div>
