@@ -48,17 +48,27 @@ export default function Home() {
     }
 
     try {
-      const { error } = await supabase
-        .from("User")
-        .insert([{ 
-          id: crypto.randomUUID(),
-          name: name, 
-          email: email, 
-          role: 'user', 
-          isActive: true 
-        }]);
+      const payload = { 
+        id: crypto.randomUUID(),
+        name: name, 
+        email: email, 
+        role: 'user', 
+        isActive: true 
+      };
+      
+      console.log("Submitting Payload:", payload);
 
-      if (error) throw error;
+      const { data, error } = await supabase
+        .from("User")
+        .insert([payload])
+        .select();
+
+      if (error) {
+        console.error("Supabase Error:", error);
+        throw error;
+      }
+
+      console.log("Submission successful:", data);
 
       setModalOpen(false);
       toast({
@@ -66,6 +76,7 @@ export default function Home() {
         description: "Protocol initiated. Welcome to the waitlist.",
       });
     } catch (error: any) {
+      console.error("Catch Error:", error);
       toast({
         variant: "destructive",
         title: "AUTHORIZATION FAILED",
