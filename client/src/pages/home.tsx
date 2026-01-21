@@ -14,6 +14,12 @@ import { useToast } from "@/hooks/use-toast";
 import { Loader2, Fingerprint, ShieldCheck, Radar, Search, CheckCircle2, XCircle } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
+import { createClient } from "@supabase/supabase-js";
+
+const supabaseUrl = "https://cskliqbmbdgnkpaialoa.supabase.co";
+const supabaseAnonKey = "sb_publishable_ugkqjgoXDJMIh5-flsDY7g_bfp-isOV";
+const supabase = createClient(supabaseUrl, supabaseAnonKey);
+
 export default function Home() {
   const [modalOpen, setModalOpen] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -21,19 +27,35 @@ export default function Home() {
 
   const handleOpenModal = () => setModalOpen(true);
   
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
     
-    // Simulate API call
-    setTimeout(() => {
-      setLoading(false);
+    const formData = new FormData(e.currentTarget as HTMLFormElement);
+    const name = formData.get("name");
+    const email = formData.get("email");
+
+    try {
+      const { error } = await supabase
+        .from("User")
+        .insert([{ name, email, role: 'user', isActive: true }]);
+
+      if (error) throw error;
+
       setModalOpen(false);
       toast({
         title: "ACCESS AUTHORIZED",
         description: "Protocol initiated. Welcome to the waitlist.",
       });
-    }, 2000);
+    } catch (error: any) {
+      toast({
+        variant: "destructive",
+        title: "AUTHORIZATION FAILED",
+        description: error.message || "Failed to connect to the intelligence network.",
+      });
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
