@@ -34,8 +34,8 @@ export default function BlogPage() {
       <main className="relative z-10 pt-32 pb-20">
         <div className="container mx-auto px-6">
           <div className="max-w-4xl mb-24 border-l-4 border-red-600 pl-10">
-            <h1 className="text-5xl md:text-8xl font-black mb-6 tracking-tight italic uppercase">Field Reports</h1>
-            <p className="text-xl text-zinc-500 font-light tracking-widest uppercase">The latest marketing intelligence and tactical growth strategies.</p>
+            <h1 className="text-5xl md:text-8xl font-black mb-6 tracking-tight italic uppercase">Market Insights</h1>
+            <p className="text-xl text-zinc-500 font-light tracking-widest uppercase">The latest marketing intelligence and growth strategies.</p>
           </div>
 
           <div className="grid md:grid-cols-3 gap-12">
@@ -57,7 +57,7 @@ export default function BlogPage() {
                 <h2 className="text-2xl font-black tracking-widest uppercase italic mb-4 group-hover:text-primary transition-colors">{post.title}</h2>
                 <p className="text-zinc-500 font-light leading-relaxed mb-6 uppercase text-xs">{post.excerpt}</p>
                 <div className="flex items-center gap-2 text-red-600 font-black text-[10px] tracking-widest uppercase">
-                  Read Report <span className="text-lg">→</span>
+                  Read Insight <span className="text-lg">→</span>
                 </div>
               </motion.div>
             ))}

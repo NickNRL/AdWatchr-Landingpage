@@ -18,21 +18,21 @@ export default function Hero({ onOpenModal }: { onOpenModal: () => void }) {
           >
             <div className="inline-flex items-center gap-3 px-4 py-1.5 bg-red-950/30 border border-red-500/40 text-red-500 text-[10px] font-black tracking-[0.3em] uppercase mb-10">
               <Radar className="w-3 h-3 animate-pulse" />
-              Phase 1 Launch: Ad Library Intelligence
+              Phase 1 Launch: Ad Intelligence Protocol
             </div>
             <h1 className="text-4xl md:text-6xl lg:text-7xl font-black tracking-tighter text-white leading-[0.9] mb-8 uppercase italic">
-              Intercept Every <br />
+              Uncover Every <br />
               <span className="text-primary not-italic">Competitor Move.</span>
             </h1>
             <p className="text-lg md:text-xl text-zinc-400 mb-10 max-w-lg leading-relaxed font-light tracking-wide border-l-4 border-red-600 pl-6">
-              Launching with full-spectrum ad surveillance. Monitor competitor creatives in real-time. Full marketing intelligence expansion—including landing pages and content tracking—incoming soon.
+              Launching with full-spectrum ad monitoring. Track competitor creatives in real-time. Full marketing intelligence expansion—including landing pages and strategy tracking—incoming soon.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
               <Button size="lg" onClick={onOpenModal} className="text-xs font-black tracking-[0.3em] uppercase rounded-none bg-primary hover:bg-red-700 h-16 px-12 border-b-4 border-red-900 transition-all">
                 Join Beta Waitlist <Crosshair className="ml-3 w-5 h-5" />
               </Button>
               <Button size="lg" variant="outline" className="text-xs font-black tracking-[0.3em] uppercase rounded-none border-2 border-white/20 hover:bg-white/10 h-16 px-12">
-                <Play className="mr-3 w-4 h-4 fill-white" /> Phase 1 Demo
+                <Play className="mr-3 w-4 h-4 fill-white" /> Phase 1 Overview
               </Button>
             </div>
             

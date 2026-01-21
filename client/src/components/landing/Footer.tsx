@@ -18,7 +18,7 @@ export default function Footer() {
               </div>
             </Link>
             <p className="text-xs font-bold tracking-widest uppercase text-zinc-600 leading-relaxed mb-6">
-              Classified marketing intelligence platform for strategic competitor surveillance.
+              Marketing intelligence platform for strategic competitor analysis and brand monitoring.
             </p>
             <div className="flex items-center gap-4">
                <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
@@ -30,19 +30,19 @@ export default function Footer() {
             <h4 className="text-[10px] font-black tracking-[0.4em] uppercase text-white mb-8">Intelligence</h4>
             <ul className="space-y-4 text-[10px] font-bold tracking-widest uppercase text-zinc-500">
               <li><Link href="/features"><a className="hover:text-primary transition-colors">Ad Tracking</a></Link></li>
-              <li><Link href="/features"><a className="hover:text-primary transition-colors">Scout Agent AI</a></Link></li>
-              <li><Link href="/pricing"><a className="hover:text-primary transition-colors">Deployment Tiers</a></Link></li>
-              <li><Link href="/blog"><a className="hover:text-primary transition-colors">Field Reports</a></Link></li>
+              <li><Link href="/features"><a className="hover:text-primary transition-colors">Insight Engine AI</a></Link></li>
+              <li><Link href="/pricing"><a className="hover:text-primary transition-colors">Access Tiers</a></Link></li>
+              <li><Link href="/blog"><a className="hover:text-primary transition-colors">Market Insights</a></Link></li>
             </ul>
           </div>
 
           <div>
-            <h4 className="text-[10px] font-black tracking-[0.4em] uppercase text-white mb-8">Agency</h4>
+            <h4 className="text-[10px] font-black tracking-[0.4em] uppercase text-white mb-8">Resources</h4>
             <ul className="space-y-4 text-[10px] font-bold tracking-widest uppercase text-zinc-500">
-              <li><Link href="/blog"><a className="hover:text-primary transition-colors">Internal Ops</a></Link></li>
-              <li><Link href="/blog"><a className="hover:text-primary transition-colors">Intelligence Blog</a></Link></li>
-              <li><a href="#" className="hover:text-primary transition-colors">Recruitment</a></li>
-              <li><a href="mailto:ops@adwatchr.app" className="hover:text-primary transition-colors">Secure Contact</a></li>
+              <li><Link href="/blog"><a className="hover:text-primary transition-colors">Marketing Blog</a></Link></li>
+              <li><Link href="/blog"><a className="hover:text-primary transition-colors">Intelligence Reports</a></Link></li>
+              <li><a href="#" className="hover:text-primary transition-colors">Careers</a></li>
+              <li><a href="mailto:ops@adwatchr.app" className="hover:text-primary transition-colors">Contact Support</a></li>
             </ul>
           </div>
 

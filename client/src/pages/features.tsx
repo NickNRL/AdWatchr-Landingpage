@@ -26,12 +26,12 @@ export default function FeaturesPage() {
               <div className="absolute top-0 right-0 p-6 opacity-10 group-hover:opacity-20 transition-opacity">
                 <Radar className="w-32 h-32 text-primary" />
               </div>
-              <h2 className="text-3xl font-black tracking-widest uppercase italic mb-6">Autonomous Scout Agent</h2>
+              <h2 className="text-3xl font-black tracking-widest uppercase italic mb-6">Insight Engine AI</h2>
               <p className="text-zinc-400 font-light leading-relaxed mb-8">
-                Our proprietary Scout Agent AI doesn't just track known competitors—it finds new ones. By analyzing market shifts and keyword deployments across the Meta Ad Library, AdWatchr identifies emerging threats to your market share before they scale.
+                Our proprietary Insight Engine AI doesn't just track known competitors—it identifies new ones. By analyzing market shifts and campaign patterns across the Meta Ad Library, AdWatchr identifies emerging players in your market before they scale.
               </p>
               <ul className="space-y-4">
-                {["Competitor Discovery AI", "Market Shift Detection", "Keyword Signal Analysis", "Automated Sector Mapping"].map(item => (
+                {["Competitor Discovery AI", "Market Shift Detection", "Strategic Signal Analysis", "Automated Market Mapping"].map(item => (
                   <li key={item} className="flex items-center gap-3 text-[10px] font-black tracking-widest uppercase text-zinc-500">
                     <ShieldCheck className="w-4 h-4 text-red-600" />
                     {item}
@@ -44,12 +44,12 @@ export default function FeaturesPage() {
               <div className="absolute top-0 right-0 p-6 opacity-10 group-hover:opacity-20 transition-opacity">
                 <Monitor className="w-32 h-32 text-primary" />
               </div>
-              <h2 className="text-3xl font-black tracking-widest uppercase italic mb-6">Funnel Decryption</h2>
+              <h2 className="text-3xl font-black tracking-widest uppercase italic mb-6">Strategy Analysis</h2>
               <p className="text-zinc-400 font-light leading-relaxed mb-8">
                 Go beyond the ad creative. AdWatchr automatically captures and archives competitor landing pages, tracking every change, A/B test, and pricing update. Map out their entire customer journey from click to conversion.
               </p>
               <ul className="space-y-4">
-                {["Landing Page Archiving", "A/B Test Detection", "Pricing Change Alerts", "Full Funnel Visualization"].map(item => (
+                {["Landing Page Archiving", "A/B Test Detection", "Pricing Change Alerts", "Full Funnel Insights"].map(item => (
                   <li key={item} className="flex items-center gap-3 text-[10px] font-black tracking-widest uppercase text-zinc-500">
                     <ShieldCheck className="w-4 h-4 text-red-600" />
                     {item}
