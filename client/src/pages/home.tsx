@@ -163,6 +163,10 @@ export default function Home() {
           </DialogHeader>
           <form onSubmit={handleSubmit} className="grid gap-8">
             <div className="grid gap-4">
+              <Label htmlFor="name" className="text-[10px] font-black tracking-widest text-zinc-400 uppercase">Full Name</Label>
+              <Input id="name" type="text" placeholder="YOUR NAME" required className="bg-zinc-900 border-white/10 rounded-none h-14 text-sm font-black tracking-widest uppercase text-white placeholder:text-zinc-700 focus-visible:ring-red-600" />
+            </div>
+            <div className="grid gap-4">
               <Label htmlFor="email" className="text-[10px] font-black tracking-widest text-zinc-400 uppercase">Secure Work Email</Label>
               <Input id="email" type="email" placeholder="USER@COMPANY.COM" required className="bg-zinc-900 border-white/10 rounded-none h-14 text-sm font-black tracking-widest uppercase text-white placeholder:text-zinc-700 focus-visible:ring-red-600" />
             </div>
