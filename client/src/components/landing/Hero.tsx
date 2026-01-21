@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { Crosshair, Lock, ShieldAlert, Zap, Globe, Search, Radar } from "lucide-react";
-import dashboardMock from "@assets/generated_images/james_bond_style_intelligence_dashboard_mockup.png";
+import { Crosshair, Lock, ShieldAlert, Zap, Globe, Radar } from "lucide-react";
+import dashboardMock from "@assets/generated_images/adwatchr_marketing_intelligence_dashboard_ui_mockup.png";
 
 export default function Hero({ onOpenModal }: { onOpenModal: () => void }) {
   return (
