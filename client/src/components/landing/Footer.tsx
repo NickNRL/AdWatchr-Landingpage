@@ -1,62 +1,66 @@
-import { Twitter, Linkedin, Github } from "lucide-react";
+import { Twitter, Linkedin, Github, Shield } from "lucide-react";
 
 export default function Footer() {
   return (
-    <footer className="bg-white border-t border-gray-100 pt-16 pb-8">
+    <footer className="bg-black border-t border-white/5 pt-24 pb-12">
       <div className="container mx-auto px-6">
-        <div className="grid md:grid-cols-4 gap-12 mb-12">
+        <div className="grid md:grid-cols-4 gap-16 mb-20">
           <div className="col-span-1 md:col-span-1">
-            <div className="flex items-center gap-2 mb-4">
-              <div className="w-6 h-6 rounded bg-gradient-to-br from-primary to-secondary flex items-center justify-center text-white font-bold text-xs">
-                A
+            <div className="flex items-center gap-3 mb-6">
+              <div className="w-8 h-8 bg-primary flex items-center justify-center text-white rotate-45">
+                <Shield className="-rotate-45 w-4 h-4" />
               </div>
-              <span className="text-lg font-bold tracking-tight text-foreground">
+              <span className="text-xl font-black tracking-widest text-white uppercase italic">
                 AdWatchr
               </span>
             </div>
-            <p className="text-sm text-muted-foreground leading-relaxed">
-              The #1 competitor ad intelligence platform for modern growth teams.
+            <p className="text-xs font-bold tracking-widest uppercase text-zinc-600 leading-relaxed mb-6">
+              Classified intelligence platform for strategic asset management.
             </p>
+            <div className="flex items-center gap-4">
+               <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
+               <span className="text-[10px] font-bold tracking-widest text-zinc-500 uppercase">System Status: Optimal</span>
+            </div>
           </div>
           
           <div>
-            <h4 className="font-semibold mb-4">Product</h4>
-            <ul className="space-y-3 text-sm text-muted-foreground">
-              <li><a href="#" className="hover:text-primary">Features</a></li>
-              <li><a href="#" className="hover:text-primary">Pricing</a></li>
-              <li><a href="#" className="hover:text-primary">Case Studies</a></li>
-              <li><a href="#" className="hover:text-primary">API</a></li>
+            <h4 className="text-[10px] font-black tracking-[0.4em] uppercase text-white mb-8">Intelligence</h4>
+            <ul className="space-y-4 text-[10px] font-bold tracking-widest uppercase text-zinc-500">
+              <li><a href="#" className="hover:text-primary transition-colors">Target Analysis</a></li>
+              <li><a href="#" className="hover:text-primary transition-colors">Surveillance Tiers</a></li>
+              <li><a href="#" className="hover:text-primary transition-colors">Field Reports</a></li>
+              <li><a href="#" className="hover:text-primary transition-colors">Secure API</a></li>
             </ul>
           </div>
 
           <div>
-            <h4 className="font-semibold mb-4">Company</h4>
-            <ul className="space-y-3 text-sm text-muted-foreground">
-              <li><a href="#" className="hover:text-primary">About</a></li>
-              <li><a href="#" className="hover:text-primary">Blog</a></li>
-              <li><a href="#" className="hover:text-primary">Careers</a></li>
-              <li><a href="#" className="hover:text-primary">Contact</a></li>
+            <h4 className="text-[10px] font-black tracking-[0.4em] uppercase text-white mb-8">Agency</h4>
+            <ul className="space-y-4 text-[10px] font-bold tracking-widest uppercase text-zinc-500">
+              <li><a href="#" className="hover:text-primary transition-colors">Internal Ops</a></li>
+              <li><a href="#" className="hover:text-primary transition-colors">Intelligence Blog</a></li>
+              <li><a href="#" className="hover:text-primary transition-colors">Recruitment</a></li>
+              <li><a href="#" className="hover:text-primary transition-colors">Secure Contact</a></li>
             </ul>
           </div>
 
           <div>
-            <h4 className="font-semibold mb-4">Legal</h4>
-            <ul className="space-y-3 text-sm text-muted-foreground">
-              <li><a href="#" className="hover:text-primary">Privacy Policy</a></li>
-              <li><a href="#" className="hover:text-primary">Terms of Service</a></li>
-              <li><a href="#" className="hover:text-primary">Cookie Policy</a></li>
+            <h4 className="text-[10px] font-black tracking-[0.4em] uppercase text-white mb-8">Protocols</h4>
+            <ul className="space-y-4 text-[10px] font-bold tracking-widest uppercase text-zinc-500">
+              <li><a href="#" className="hover:text-primary transition-colors">Privacy Shield</a></li>
+              <li><a href="#" className="hover:text-primary transition-colors">Terms of Service</a></li>
+              <li><a href="#" className="hover:text-primary transition-colors">Security Audit</a></li>
             </ul>
           </div>
         </div>
 
-        <div className="border-t border-gray-100 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-sm text-muted-foreground">
-            © 2024 AdWatchr Inc. All rights reserved.
+        <div className="border-t border-white/5 pt-10 flex flex-col md:flex-row items-center justify-between gap-6">
+          <p className="text-[9px] font-bold tracking-[0.3em] uppercase text-zinc-700">
+            © 2024 AdWatchr Tactical Intelligence. Verified Secure.
           </p>
-          <div className="flex items-center gap-6">
-            <a href="#" className="text-muted-foreground hover:text-foreground"><Twitter className="w-5 h-5" /></a>
-            <a href="#" className="text-muted-foreground hover:text-foreground"><Linkedin className="w-5 h-5" /></a>
-            <a href="#" className="text-muted-foreground hover:text-foreground"><Github className="w-5 h-5" /></a>
+          <div className="flex items-center gap-8">
+            <a href="#" className="text-zinc-600 hover:text-white transition-colors"><Twitter className="w-4 h-4" /></a>
+            <a href="#" className="text-zinc-600 hover:text-white transition-colors"><Linkedin className="w-4 h-4" /></a>
+            <a href="#" className="text-zinc-600 hover:text-white transition-colors"><Github className="w-4 h-4" /></a>
           </div>
         </div>
       </div>

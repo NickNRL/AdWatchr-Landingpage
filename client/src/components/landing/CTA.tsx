@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { Scan, Terminal } from "lucide-react";
 import { motion } from "framer-motion";
 
 export default function FooterCTA({ onOpenModal }: { onOpenModal: () => void }) {
@@ -13,54 +13,58 @@ export default function FooterCTA({ onOpenModal }: { onOpenModal: () => void }) 
     if (email) {
       setSubmitted(true);
       setTimeout(() => {
-        onOpenModal(); // Open full modal to complete details
+        onOpenModal();
       }, 1000);
     }
   };
 
   return (
-    <section className="py-24 bg-foreground text-background relative overflow-hidden">
-      {/* Abstract Background */}
-      <div className="absolute inset-0 opacity-10">
-        <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-primary via-transparent to-transparent" />
+    <section className="py-32 bg-red-600 text-white relative overflow-hidden">
+      {/* Tactical Texture */}
+      <div className="absolute inset-0 opacity-20 pointer-events-none">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_transparent_0%,_black_100%)] opacity-50" />
+        <div className="w-full h-full bg-[size:20px_20px] bg-[radial-gradient(circle,_rgba(255,255,255,0.2)_1px,_transparent_1px)]" />
       </div>
 
       <div className="container mx-auto px-6 relative z-10">
         <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-4xl md:text-5xl font-bold mb-6 tracking-tight">
-            Ready to outsmart your competition?
+          <div className="flex justify-center mb-10">
+            <div className="w-16 h-1 bg-white mb-2" />
+          </div>
+          <h2 className="text-5xl md:text-7xl font-black mb-8 tracking-tighter uppercase italic">
+            Zero Hour <br />Is Approaching.
           </h2>
-          <p className="text-xl text-gray-400 mb-10 max-w-2xl mx-auto">
-            Join 4,000+ marketers using AdWatchr to build winning campaigns. Get early access today.
+          <p className="text-xl font-light tracking-widest text-white/80 mb-12 max-w-2xl mx-auto uppercase">
+            Join the elite circle of market intelligence. Final recruitment phase active.
           </p>
 
           {!submitted ? (
-            <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-4 justify-center max-w-lg mx-auto">
+            <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-0 justify-center max-w-xl mx-auto border-4 border-black/20 p-2 bg-black/10 backdrop-blur-sm">
               <Input 
                 type="email" 
-                placeholder="Enter your work email" 
-                className="bg-white/10 border-white/20 text-white placeholder:text-gray-500 h-12 rounded-full px-6 focus-visible:ring-primary focus-visible:border-primary"
+                placeholder="OPERATIVE EMAIL" 
+                className="bg-transparent border-0 text-white placeholder:text-white/50 h-14 rounded-none px-6 focus-visible:ring-0 text-sm font-bold tracking-widest uppercase"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
               />
-              <Button type="submit" size="lg" className="h-12 px-8 rounded-full text-base font-semibold bg-primary hover:bg-primary/90 text-white border-0">
-                Request Access
+              <Button type="submit" size="lg" className="h-14 px-10 rounded-none text-xs font-black uppercase tracking-[0.3em] bg-black hover:bg-zinc-900 text-white border-0 shrink-0">
+                Initiate Protocol <Terminal className="ml-3 w-4 h-4" />
               </Button>
             </form>
           ) : (
             <motion.div 
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
-              className="flex items-center justify-center gap-2 text-green-400 font-medium text-lg"
+              className="flex items-center justify-center gap-3 text-black font-black text-xl uppercase tracking-[0.2em]"
             >
-              <CheckCircle2 className="w-6 h-6" />
-              <span>Great! We'll be in touch.</span>
+              <Scan className="w-8 h-8 animate-pulse" />
+              <span>Identity Verified. Connecting...</span>
             </motion.div>
           )}
           
-          <p className="mt-6 text-sm text-gray-500">
-            No credit card required. 7-day free trial on all plans.
+          <p className="mt-10 text-[10px] font-black tracking-[0.4em] uppercase text-white/60">
+            Encrypted End-to-End. No Trace Left Behind.
           </p>
         </div>
       </div>
