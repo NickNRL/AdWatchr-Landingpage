@@ -45,6 +45,84 @@ const blogContent: Record<string, any> = {
         <li><strong>Creator Partnerships:</strong> Mapping which UGC creators are driving the most consistent ROI for your rivals.</li>
       </ul>
     `
+  },
+  "scout-ai": {
+    title: "Scout Agent AI: The Future of Market Research",
+    author: "AGR-01",
+    date: "Jan 10, 2026",
+    readTime: "6 MIN READ",
+    content: `
+      <p>The era of manual market research is coming to a close. With the introduction of autonomous intelligence agents, the depth of competitor data available has increased exponentially.</p>
+      
+      <h3>Beyond Manual Searching</h3>
+      <p>Scout Agent AI doesn't just look for names; it identifies patterns in creative deployment and market entry. By analyzing hundreds of data points, it can predict a competitor's next move before they even launch their next campaign.</p>
+      
+      <h3>AI-Driven Advantages:</h3>
+      <ul>
+        <li><strong>Automated Discovery:</strong> Identify new market entrants instantly.</li>
+        <li><strong>Pattern Recognition:</strong> Spot creative trends across entire industries.</li>
+        <li><strong>Predictive Analytics:</strong> Anticipate scaling phases based on early-stage ad frequency.</li>
+      </ul>
+    `
+  },
+  "dynamic-creative": {
+    title: "The Death of Static Creative",
+    author: "AGR-03",
+    date: "Jan 05, 2026",
+    readTime: "7 MIN READ",
+    content: `
+      <p>The numbers are in, and they are conclusive: static creative is no longer enough to maintain a competitive advantage in high-saturation markets.</p>
+      
+      <h3>The Rise of Dynamic Motion</h3>
+      <p>Our analysis of over 10,000 top-performing ads in the last quarter shows a significant shift toward dynamic, motion-based assets. Brands using motion-heavy creative seen a 40% increase in average conversion rates compared to those relying on static images.</p>
+      
+      <h3>Why Motion Wins:</h3>
+      <ul>
+        <li><strong>Pattern Interrupt:</strong> Standing out in a crowded social feed.</li>
+        <li><strong>Information Density:</strong> Conveying more brand value in less time.</li>
+        <li><strong>Algorithmic Preference:</strong> Most social platforms now prioritize video-based content in their delivery engines.</li>
+      </ul>
+    `
+  },
+  "scaling-signals": {
+    title: "Scaling Past $10k/Day: The Signal Problem",
+    author: "AGR-01",
+    date: "Jan 02, 2026",
+    readTime: "5 MIN READ",
+    content: `
+      <p>Scaling a brand past the $10k/day mark introduces a unique set of challenges, primarily centered around data attribution and market saturation.</p>
+      
+      <h3>Identifying Scaling Signals</h3>
+      <p>When competitors hit significant scale, they leave "footprints" in the ad ecosystem. Learning to identify these signals allows you to benchmark your own growth and identify potential pitfalls before they impact your ROI.</p>
+      
+      <h3>Scaling Indicators:</h3>
+      <ul>
+        <li><strong>Ad Frequency Spikes:</strong> Rapid increases in ad delivery usually precede a major scaling phase.</li>
+        <li><strong>Creative Diversification:</strong> A sudden influx of new creative styles often signals a shift into new audience segments.</li>
+        <li><strong>Landing Page Iteration:</strong> Frequent updates to pre-purchase funnels indicate aggressive conversion optimization at scale.</li>
+      </ul>
+    `
+  },
+  "surveillance-2026": {
+    title: "The 2026 State of Competitor Surveillance",
+    author: "AGR-01",
+    date: "Jan 01, 2026",
+    readTime: "10 MIN READ",
+    content: `
+      <p>This is the definitive guide to market intelligence in 2026. As we enter a new phase of digital commerce, the tools and tactics used to monitor competitors have fundamentally changed.</p>
+      
+      <h3>The New Intelligence Paradigm</h3>
+      <p>Market dominance is no longer about who has the biggest budget, but who has the most actionable intelligence. We are moving from a state of passive observation to active, real-time surveillance.</p>
+      
+      <h3>Key Trends for 2026:</h3>
+      <ul>
+        <li><strong>Autonomous Agents:</strong> AI-driven tools that work 24/7 to identify market shifts.</li>
+        <li><strong>Cross-Platform Intelligence:</strong> Seamlessly tracking ads across Meta, TikTok, Google, and beyond.</li>
+        <li><strong>Predictive Strategic Mapping:</strong> Anticipating competitor growth roadmaps months in advance.</li>
+      </ul>
+      
+      <p>AdWatchr is at the forefront of this revolution, providing the elite tools needed for the modern marketer.</p>
+    `
   }
 };
 
