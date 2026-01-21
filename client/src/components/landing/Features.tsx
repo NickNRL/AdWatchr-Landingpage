@@ -45,42 +45,39 @@ export default function Features() {
   return (
     <section id="features" className="py-32 bg-black relative border-y border-white/5">
       <div className="container mx-auto px-6">
-        <div className="max-w-4xl mb-24 border-l-4 border-red-600 pl-10">
-          <h2 className="text-4xl md:text-6xl font-black mb-6 tracking-tight">Product Roadmap</h2>
-          <p className="text-xl text-zinc-500 font-light tracking-wide uppercase">
-            Launching with elite ad tracking. Expanding to full-spectrum marketing intelligence.
+        <div className="max-w-4xl mb-24 border-l-4 border-indigo-600 pl-10">
+          <h2 className="text-4xl md:text-5xl font-extrabold mb-6 tracking-tight">The Growth Roadmap</h2>
+          <p className="text-xl text-zinc-500 font-medium tracking-tight">
+            Comprehensive marketing intelligence, built for modern growth teams.
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-px bg-white/5 border border-white/5">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {features.map((feature, index) => (
             <motion.div
               key={index}
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.1 }}
             >
-              <Card className="rounded-none border-0 bg-black h-full hover:bg-zinc-950 transition-colors duration-500 group relative overflow-hidden">
-                <CardHeader className="pt-16 px-10">
+              <Card className="rounded-xl border border-white/5 bg-slate-950 h-full hover:border-indigo-500/50 transition-all duration-500 group relative overflow-hidden shadow-2xl">
+                <CardHeader className="pt-12 px-10">
                   <div className="flex justify-between items-start mb-8">
-                    <div className={`p-4 ${feature.tag === 'LIVE NOW' ? 'bg-red-950/20 text-red-500 border-red-500/20' : 'bg-zinc-900/20 text-zinc-600 border-zinc-800'} border group-hover:bg-red-600 group-hover:text-white transition-all duration-500`}>
+                    <div className={`p-3 rounded-lg ${feature.tag === 'LIVE NOW' ? 'bg-indigo-500/10 text-indigo-400 border-indigo-500/20' : 'bg-zinc-900/50 text-zinc-600 border-zinc-800'} border group-hover:bg-indigo-600 group-hover:text-white transition-all duration-500`}>
                       <feature.icon className="w-6 h-6" />
                     </div>
-                    <span className={`text-[10px] font-black tracking-[0.4em] uppercase transition-colors ${feature.tag === 'LIVE NOW' ? 'text-red-500' : 'text-zinc-700'}`}>
+                    <span className={`text-[10px] font-bold tracking-widest uppercase transition-colors ${feature.tag === 'LIVE NOW' ? 'text-indigo-400' : 'text-zinc-700'}`}>
                       {feature.tag}
                     </span>
                   </div>
-                  <CardTitle className={`text-xl font-black tracking-widest uppercase mb-4 ${feature.tag === 'COMING SOON' ? 'text-zinc-500' : ''}`}>{feature.title}</CardTitle>
+                  <CardTitle className={`text-xl font-bold tracking-tight mb-4 ${feature.tag === 'COMING SOON' ? 'text-zinc-500' : 'text-white'}`}>{feature.title}</CardTitle>
                 </CardHeader>
-                <CardContent className="pb-16 px-10">
-                  <CardDescription className="text-sm text-zinc-500 font-light leading-relaxed group-hover:text-zinc-300 transition-colors tracking-wide">
+                <CardContent className="pb-12 px-10">
+                  <CardDescription className="text-base text-zinc-400 font-normal leading-relaxed group-hover:text-zinc-300 transition-colors">
                     {feature.description}
                   </CardDescription>
                 </CardContent>
-                
-                {/* Tactical Corner Decoration */}
-                <div className="absolute top-0 right-0 w-8 h-8 border-t border-r border-transparent group-hover:border-red-500/40 transition-all" />
               </Card>
             </motion.div>
           ))}
