@@ -16,27 +16,27 @@ export default function Hero({ onOpenModal }: { onOpenModal: () => void }) {
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8 }}
           >
-            <div className="inline-flex items-center gap-3 px-4 py-1.5 bg-indigo-950/30 border border-indigo-500/40 text-indigo-400 text-[10px] font-bold tracking-[0.2em] uppercase mb-10 rounded-full">
-              <Zap className="w-3 h-3" />
+            <div className="inline-flex items-center gap-3 px-4 py-1.5 bg-red-950/30 border border-red-500/40 text-red-500 text-[10px] font-black tracking-[0.3em] uppercase mb-10">
+              <Radar className="w-3 h-3 animate-pulse" />
               Phase 1: Market Intelligence Engine
             </div>
-            <h1 className="text-4xl md:text-6xl lg:text-7xl font-extrabold tracking-tight text-white leading-[1.1] mb-8">
+            <h1 className="text-4xl md:text-6xl lg:text-7xl font-black tracking-tighter text-white leading-[0.85] mb-8 uppercase italic">
               Analyze Every <br />
-              <span className="text-primary">Competitor Strategy.</span>
+              <span className="text-primary not-italic">Competitor Move.</span>
             </h1>
-            <p className="text-lg md:text-xl text-zinc-400 mb-10 max-w-lg leading-relaxed font-normal tracking-tight">
-              Gain a clear competitive edge with real-time ad monitoring and strategic insights. Start with full-spectrum ad tracking, and unlock landing page and content analytics as we expand.
+            <p className="text-lg md:text-xl text-zinc-400 mb-10 max-w-lg leading-relaxed font-light tracking-wide border-l-4 border-red-600 pl-6">
+              Gain a clear competitive advantage with real-time ad tracking and strategic insights. Start with full-spectrum ad monitoring, and unlock landing page and content analytics as we expand.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
-              <Button size="lg" onClick={onOpenModal} className="text-sm font-bold tracking-tight rounded-md bg-primary hover:bg-indigo-700 h-14 px-10 transition-all shadow-lg shadow-indigo-500/20">
-                Get Early Access
+              <Button size="lg" onClick={onOpenModal} className="text-xs font-black tracking-[0.3em] uppercase rounded-none bg-primary hover:bg-red-700 h-16 px-12 border-b-4 border-red-900 transition-all">
+                Get Early Access <Crosshair className="ml-3 w-5 h-5" />
               </Button>
-              <Button size="lg" variant="outline" className="text-sm font-bold tracking-tight rounded-md border-2 border-white/10 hover:bg-white/5 h-14 px-10">
-                View Platform Demo
+              <Button size="lg" variant="outline" className="text-xs font-black tracking-[0.3em] uppercase rounded-none border-2 border-white/20 hover:bg-white/10 h-16 px-12">
+                <Play className="mr-3 w-4 h-4 fill-white" /> Platform Overview
               </Button>
             </div>
             
-            <div className="mt-12 flex items-center gap-10 text-[10px] font-bold tracking-[0.2em] uppercase text-zinc-500">
+            <div className="mt-12 flex items-center gap-10 text-[10px] font-black tracking-[0.4em] uppercase text-zinc-600">
                <div className="flex items-center gap-2">
                  <Zap className="w-4 h-4 text-primary" />
                  <span>500+ Early Access Users</span>

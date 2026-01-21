@@ -48,20 +48,20 @@ export default function Navbar({ onOpenModal }: { onOpenModal: () => void }) {
       <div className="container mx-auto px-6 flex items-center justify-between">
         <Link href="/">
           <div className="flex items-center gap-4 cursor-pointer group">
-            <div className="w-10 h-10 bg-indigo-600 flex items-center justify-center text-white rounded-lg shadow-lg shadow-indigo-500/20 transition-transform duration-500">
-              <Shield className="w-5 h-5" />
+            <div className="w-10 h-10 bg-primary flex items-center justify-center text-white rotate-45 group-hover:rotate-0 transition-transform duration-500 rounded-sm shadow-[0_0_15px_rgba(255,0,0,0.5)]">
+              <Shield className="-rotate-45 group-hover:rotate-0 transition-transform duration-500 w-5 h-5" />
             </div>
-            <span className="text-2xl font-extrabold tracking-tight text-white">
+            <span className="text-2xl font-black tracking-widest text-white uppercase italic">
               AdWatchr
             </span>
           </div>
         </Link>
 
         {/* Desktop Nav */}
-        <div className="hidden md:flex items-center gap-10">
+        <div className="hidden md:flex items-center gap-12">
           {navLinks.map((item) => (
             <Link key={item.name} href={item.href}>
-              <a className="text-sm font-semibold text-zinc-400 hover:text-white transition-all duration-300">
+              <a className="text-[10px] font-black tracking-[0.3em] uppercase text-zinc-500 hover:text-primary transition-all duration-300">
                 {item.name}
               </a>
             </Link>
@@ -69,7 +69,7 @@ export default function Navbar({ onOpenModal }: { onOpenModal: () => void }) {
         </div>
 
         <div className="hidden md:flex items-center gap-8">
-          <Button onClick={onOpenModal} className="rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-bold h-11 px-8 transition-all shadow-md shadow-indigo-500/10">
+          <Button onClick={onOpenModal} className="rounded-none bg-primary hover:bg-red-700 text-white font-black uppercase tracking-[0.2em] px-10 h-12 border-b-4 border-red-900 active:border-b-0 active:translate-y-1 transition-all text-xs">
             Get Started
           </Button>
         </div>
@@ -85,15 +85,15 @@ export default function Navbar({ onOpenModal }: { onOpenModal: () => void }) {
 
       {/* Mobile Menu */}
       {mobileMenuOpen && (
-        <div className="absolute top-full left-0 right-0 bg-slate-950 border-b border-white/10 shadow-2xl p-8 flex flex-col gap-6 md:hidden animate-in slide-in-from-top-10">
+        <div className="absolute top-full left-0 right-0 bg-black border-b border-white/10 shadow-2xl p-8 flex flex-col gap-6 md:hidden animate-in slide-in-from-top-10">
           {navLinks.map((item) => (
             <Link key={item.name} href={item.href}>
-              <a className="text-left text-sm font-semibold text-white py-4 border-b border-white/5">
+              <a className="text-left text-xs font-black tracking-[0.3em] uppercase text-white py-4 border-b border-white/5">
                 {item.name}
               </a>
             </Link>
           ))}
-          <Button onClick={onOpenModal} className="w-full mt-6 rounded-lg bg-indigo-600 font-bold h-14 transition-all">
+          <Button onClick={onOpenModal} className="w-full mt-6 rounded-none bg-primary font-black tracking-widest h-14 uppercase">
             Get Started
           </Button>
         </div>
