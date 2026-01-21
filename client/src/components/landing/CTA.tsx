@@ -5,12 +5,12 @@ import { Scan, Terminal } from "lucide-react";
 import { motion } from "framer-motion";
 
 export default function FooterCTA({ onOpenModal }: { onOpenModal: () => void }) {
-  const [email, setEmail] = useState("");
+  const [formData, setFormData] = useState({ name: "", email: "" });
   const [submitted, setSubmitted] = useState(false);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (email) {
+    if (formData.email && formData.name) {
       setSubmitted(true);
       setTimeout(() => {
         onOpenModal();
@@ -39,13 +39,21 @@ export default function FooterCTA({ onOpenModal }: { onOpenModal: () => void }) 
           </p>
 
           {!submitted ? (
-            <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-0 justify-center max-w-xl mx-auto border-4 border-black/20 p-2 bg-black/10 backdrop-blur-sm">
+            <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-0 justify-center max-w-2xl mx-auto border-4 border-black/20 p-2 bg-black/10 backdrop-blur-sm">
+              <Input 
+                type="text" 
+                placeholder="FULL NAME" 
+                className="bg-transparent border-0 text-white placeholder:text-white/50 h-14 rounded-none px-6 focus-visible:ring-0 text-sm font-bold tracking-widest uppercase border-r border-white/10"
+                value={formData.name}
+                onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                required
+              />
               <Input 
                 type="email" 
                 placeholder="BUSINESS EMAIL" 
                 className="bg-transparent border-0 text-white placeholder:text-white/50 h-14 rounded-none px-6 focus-visible:ring-0 text-sm font-bold tracking-widest uppercase"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
+                value={formData.email}
+                onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                 required
               />
               <Button type="submit" size="lg" className="h-14 px-10 rounded-none text-xs font-black uppercase tracking-[0.3em] bg-black hover:bg-zinc-900 text-white border-0 shrink-0">
