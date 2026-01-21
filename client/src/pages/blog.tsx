@@ -3,12 +3,12 @@ import Navbar from "@/components/landing/Navbar";
 import Footer from "@/components/landing/Footer";
 import { motion } from "framer-motion";
 
-import stock1 from "@assets/stock_images/modern_office_dashbo_df93de10.jpg";
-import stock2 from "@assets/stock_images/modern_office_dashbo_debe7117.jpg";
-import stock3 from "@assets/stock_images/modern_office_dashbo_fc2554d5.jpg";
-import stock4 from "@assets/stock_images/modern_office_dashbo_543bab71.jpg";
-import stock5 from "@assets/stock_images/modern_office_dashbo_e4ca9ed7.jpg";
-import stock6 from "@assets/stock_images/modern_office_dashbo_28c88048.jpg";
+import stock1 from "@assets/generated_images/state_of_competitor_surveillance_2026.png";
+import stock2 from "@assets/generated_images/meta_ads_surveillance_dashboard_ui.png";
+import stock3 from "@assets/generated_images/tiktok_ad_algorithm_analysis_ui.png";
+import stock4 from "@assets/generated_images/ai_scout_agent_market_research.png";
+import stock5 from "@assets/generated_images/dynamic_vs_static_ad_creative_comparison.png";
+import stock6 from "@assets/generated_images/scaling_signals_analytics_chart.png";
 
 const posts = [
   {
