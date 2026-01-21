@@ -20,7 +20,7 @@ export default function Hero({ onOpenModal }: { onOpenModal: () => void }) {
               <Radar className="w-3 h-3 animate-pulse" />
               Phase 1 Launch: Ad Library Intelligence
             </div>
-            <h1 className="text-5xl md:text-8xl font-black tracking-tighter text-white leading-[0.85] mb-8 uppercase italic">
+            <h1 className="text-4xl md:text-6xl lg:text-7xl font-black tracking-tighter text-white leading-[0.9] mb-8 uppercase italic">
               Intercept Every <br />
               <span className="text-primary not-italic">Competitor Ad.</span>
             </h1>
