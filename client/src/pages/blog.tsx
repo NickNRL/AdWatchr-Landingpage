@@ -82,6 +82,7 @@ export default function BlogPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             className="mb-24 relative group cursor-pointer"
+            onClick={() => window.location.href = "/blog/surveillance-2026"}
           >
             <div className="grid lg:grid-cols-2 gap-12 items-center bg-zinc-950/50 border border-white/5 p-8 lg:p-12">
               <div className="aspect-video bg-zinc-900 overflow-hidden relative border border-white/10">
@@ -150,7 +151,7 @@ export default function BlogPage() {
                 </div>
                 <h2 className="text-2xl font-black tracking-widest uppercase italic mb-4 group-hover:text-primary transition-colors flex-grow leading-tight">{post.title}</h2>
                 <p className="text-zinc-600 font-light leading-relaxed mb-6 uppercase text-[11px] tracking-wide">{post.excerpt}</p>
-                <div className="flex items-center gap-2 text-red-600 font-black text-[10px] tracking-widest uppercase group-hover:gap-4 transition-all">
+                <div className="flex items-center gap-2 text-red-600 font-black text-[10px] tracking-widest uppercase group-hover:gap-4 transition-all" onClick={() => window.location.href = post.link}>
                   Access Intel <span className="text-lg">→</span>
                 </div>
               </motion.div>
