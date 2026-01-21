@@ -37,10 +37,13 @@ export default function Hero({ onOpenModal }: { onOpenModal: () => void }) {
                 <AnimatePresence mode="wait">
                   <motion.span
                     key={headlines[headlineIndex]}
-                    initial={{ y: 40, opacity: 0 }}
-                    animate={{ y: 0, opacity: 1 }}
-                    exit={{ y: -40, opacity: 0 }}
-                    transition={{ duration: 0.5, ease: "circOut" }}
+                    initial={{ y: 20, opacity: 0, filter: "blur(10px)" }}
+                    animate={{ y: 0, opacity: 1, filter: "blur(0px)" }}
+                    exit={{ y: -20, opacity: 0, filter: "blur(10px)" }}
+                    transition={{ 
+                      duration: 0.4, 
+                      ease: [0.23, 1, 0.32, 1]
+                    }}
                     className="text-primary not-italic absolute left-0"
                   >
                     {headlines[headlineIndex]}.
