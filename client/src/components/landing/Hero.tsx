@@ -1,9 +1,20 @@
-import { motion } from "framer-motion";
+import { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Crosshair, Lock, ShieldAlert, Zap, Globe, Radar, Play } from "lucide-react";
 import dashboardMock from "@assets/generated_images/adwatchr_premium_marketing_intelligence_dashboard_ui_mockup.png";
 
 export default function Hero({ onOpenModal }: { onOpenModal: () => void }) {
+  const [headlineIndex, setHeadlineIndex] = useState(0);
+  const headlines = ["Market Edge", "Ad ROI", "Campaign Intel"];
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setHeadlineIndex((prev) => (prev + 1) % headlines.length);
+    }, 3000);
+    return () => clearInterval(timer);
+  }, []);
+
   return (
     <section className="relative pt-32 pb-20 md:pt-48 md:pb-32 overflow-hidden bg-black">
       <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:30px_30px] pointer-events-none" />
@@ -22,7 +33,20 @@ export default function Hero({ onOpenModal }: { onOpenModal: () => void }) {
             </div>
             <h1 className="text-4xl md:text-6xl lg:text-7xl font-black tracking-tighter text-white leading-[0.85] mb-8 uppercase italic">
               Scale Your <br />
-              <span className="text-primary not-italic">Market Edge.</span>
+              <div className="h-[1.1em] overflow-hidden relative">
+                <AnimatePresence mode="wait">
+                  <motion.span
+                    key={headlines[headlineIndex]}
+                    initial={{ y: 40, opacity: 0 }}
+                    animate={{ y: 0, opacity: 1 }}
+                    exit={{ y: -40, opacity: 0 }}
+                    transition={{ duration: 0.5, ease: "circOut" }}
+                    className="text-primary not-italic absolute left-0"
+                  >
+                    {headlines[headlineIndex]}.
+                  </motion.span>
+                </AnimatePresence>
+              </div>
             </h1>
             <p className="text-lg md:text-xl text-zinc-400 mb-10 max-w-lg leading-relaxed font-light tracking-wide mx-auto lg:mx-0 border-l-4 border-red-600 pl-6">
               Gain a clear competitive advantage with real-time ad tracking and strategic insights. Start with full-spectrum ad monitoring, and unlock landing page and content analytics as we expand.
