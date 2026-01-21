@@ -1,7 +1,8 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { Crosshair, Lock, ShieldAlert, Zap, Globe, Radar } from "lucide-react";
-import dashboardMock from "@assets/generated_images/adwatchr_marketing_intelligence_dashboard_ui_mockup.png";
+import { Crosshair, Lock, ShieldAlert, Zap, Globe, Radar, Play } from "lucide-react";
+import { Card } from "@/components/ui/card";
+import dashboardMock from "@assets/generated_images/adwatchr_premium_marketing_intelligence_dashboard_ui_mockup.png";
 
 export default function Hero({ onOpenModal }: { onOpenModal: () => void }) {
   return (
@@ -21,7 +22,7 @@ export default function Hero({ onOpenModal }: { onOpenModal: () => void }) {
           >
             <div className="inline-flex items-center gap-3 px-4 py-1.5 bg-red-950/30 border border-red-500/40 text-red-500 text-[10px] font-black tracking-[0.3em] uppercase mb-10">
               <Radar className="w-3 h-3 animate-pulse" />
-              Marketing Signal Intercept: Active
+              Intelligence Protocol: Active
             </div>
             <h1 className="text-5xl md:text-8xl font-black tracking-tighter text-white leading-[0.85] mb-8 uppercase italic">
               Track Every <br />
@@ -35,14 +36,14 @@ export default function Hero({ onOpenModal }: { onOpenModal: () => void }) {
                 Join Waitlist <Crosshair className="ml-3 w-5 h-5" />
               </Button>
               <Button size="lg" variant="outline" className="text-xs font-black tracking-[0.3em] uppercase rounded-none border-2 border-white/20 hover:bg-white/10 h-16 px-12">
-                <Lock className="mr-3 w-4 h-4" /> Secure Demo
+                <Play className="mr-3 w-4 h-4 fill-white" /> Watch Intel
               </Button>
             </div>
             
             <div className="mt-12 flex items-center gap-10 text-[10px] font-black tracking-[0.4em] uppercase text-zinc-600">
                <div className="flex items-center gap-2">
                  <Zap className="w-4 h-4 text-primary" />
-                 <span>500+ Operatives</span>
+                 <span>500+ Users on Waitlist</span>
                </div>
                <div className="flex items-center gap-2">
                  <Globe className="w-4 h-4 text-primary" />
@@ -52,17 +53,34 @@ export default function Hero({ onOpenModal }: { onOpenModal: () => void }) {
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, scale: 0.8, rotate: 2 }}
-            animate={{ opacity: 1, scale: 1, rotate: 0 }}
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1, ease: "easeOut" }}
-            className="relative"
+            className="relative perspective-1000"
           >
-            <div className="relative z-10 p-1 bg-white/5 border border-white/10 shadow-[0_0_60px_rgba(255,0,0,0.15)]">
-               <img 
-                 src={dashboardMock} 
-                 alt="AdWatchr Tactical Dashboard" 
-                 className="w-full h-auto object-cover opacity-90 grayscale-[0.3] hover:grayscale-0 transition-all duration-500"
-               />
+            <div className="relative z-10 p-1 bg-white/5 border border-white/10 shadow-[0_0_60px_rgba(255,0,0,0.15)] rounded-sm group overflow-hidden">
+               {/* Interactive Mockup Container */}
+               <div className="relative overflow-hidden cursor-pointer group-hover:scale-[1.01] transition-transform duration-700">
+                  <img 
+                    src={dashboardMock} 
+                    alt="AdWatchr Premium Dashboard" 
+                    className="w-full h-auto object-cover opacity-90 transition-all duration-700"
+                  />
+                  
+                  {/* Interactive Pulse Points */}
+                  <div className="absolute top-[30%] left-[20%] w-4 h-4">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+                    <span className="relative inline-flex rounded-full h-4 w-4 bg-primary/80 border border-white/20"></span>
+                  </div>
+                  <div className="absolute top-[60%] left-[45%] w-4 h-4">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75 delay-300"></span>
+                    <span className="relative inline-flex rounded-full h-4 w-4 bg-primary/80 border border-white/20"></span>
+                  </div>
+
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-center justify-center">
+                    <div className="bg-primary px-4 py-2 text-[10px] font-black tracking-widest text-white uppercase">Initialize Scout Agent</div>
+                  </div>
+               </div>
                
                <div className="absolute top-6 right-6 bg-red-600 px-3 py-1.5 text-[9px] font-black text-white tracking-widest animate-pulse z-30">
                  LIVE SURVEILLANCE

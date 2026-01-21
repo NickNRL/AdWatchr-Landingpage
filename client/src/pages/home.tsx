@@ -11,7 +11,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
-import { Loader2, Fingerprint, ShieldCheck, Radar } from "lucide-react";
+import { Loader2, Fingerprint, ShieldCheck, Radar, Search, CheckCircle2, XCircle } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
 
 export default function Home() {
   const [modalOpen, setModalOpen] = useState(false);
@@ -30,7 +31,7 @@ export default function Home() {
       setModalOpen(false);
       toast({
         title: "ACCESS AUTHORIZED",
-        description: "Protocol initiated. Welcome to the operative queue.",
+        description: "Protocol initiated. Welcome to the waitlist.",
       });
     }, 2000);
   };
@@ -54,6 +55,18 @@ export default function Home() {
           </div>
         </section>
 
+        {/* Interactive Scout Mission Simulator */}
+        <section className="py-32 bg-black relative border-b border-white/5">
+          <div className="container mx-auto px-6">
+            <div className="max-w-4xl mb-24 border-l-4 border-red-600 pl-10">
+               <h2 className="text-4xl md:text-6xl font-black mb-6 tracking-tight">Interactive Scout Agent</h2>
+               <p className="text-xl text-zinc-500 font-light tracking-widest uppercase italic">Simulate a competitor infiltration mission below.</p>
+            </div>
+
+            <ScoutMissionSimulator />
+          </div>
+        </section>
+
         <Features />
 
         {/* Tactical Pipeline (How It Works) */}
@@ -61,7 +74,7 @@ export default function Home() {
           <div className="absolute top-0 right-0 w-1/3 h-full bg-red-600/5 blur-[120px] -z-10" />
           <div className="container mx-auto px-6">
             <div className="max-w-4xl mb-24 border-l-4 border-red-600 pl-10">
-               <h2 className="text-4xl md:text-6xl font-black mb-6 tracking-tight">Mission Protocol</h2>
+               <h2 className="text-4xl md:text-5xl font-black mb-6 tracking-tight">Mission Protocol</h2>
                <p className="text-xl text-zinc-500 font-light tracking-widest uppercase">3 steps to market dominance.</p>
             </div>
             
@@ -77,7 +90,7 @@ export default function Home() {
                    </div>
                    <div className="relative z-10">
                      <div className="text-[10px] font-black text-red-600 tracking-[0.5em] mb-6">{item.step}</div>
-                     <h3 className="text-2xl font-black mb-6 tracking-widest uppercase italic">{item.title}</h3>
+                     <h3 className="text-2xl font-black mb-4 tracking-widest uppercase italic group-hover:text-primary transition-colors">{item.title}</h3>
                      <p className="text-zinc-500 font-light text-sm leading-relaxed tracking-wide uppercase">{item.desc}</p>
                    </div>
                  </div>
@@ -93,11 +106,11 @@ export default function Home() {
               {[
                 { label: "Network Uptime", val: "99.9%" },
                 { label: "Signals Tracked", val: "10k+" },
-                { label: "Active Operatives", val: "500+" },
+                { label: "Active Users", val: "500+" },
                 { label: "Surveillance", val: "24/7" }
               ].map((stat, i) => (
-                <div key={i} className="p-10 border border-white/5 bg-black/50 hover:border-red-600/30 transition-all duration-500">
-                  <p className="text-4xl font-black text-white italic mb-3">{stat.val}</p>
+                <div key={i} className="p-10 border border-white/5 bg-black/50 hover:border-red-600/30 transition-all duration-500 group">
+                  <p className="text-4xl font-black text-white italic mb-3 group-hover:scale-110 transition-transform">{stat.val}</p>
                   <p className="text-[10px] font-black text-zinc-700 uppercase tracking-[0.3em]">{stat.label}</p>
                 </div>
               ))}
@@ -125,7 +138,7 @@ export default function Home() {
           <form onSubmit={handleSubmit} className="grid gap-8">
             <div className="grid gap-4">
               <Label htmlFor="email" className="text-[10px] font-black tracking-widest text-zinc-400 uppercase">Secure Work Email</Label>
-              <Input id="email" type="email" placeholder="OPERATIVE@COMPANY.COM" required className="bg-zinc-900 border-white/10 rounded-none h-14 text-sm font-black tracking-widest uppercase text-white placeholder:text-zinc-700 focus-visible:ring-red-600" />
+              <Input id="email" type="email" placeholder="USER@COMPANY.COM" required className="bg-zinc-900 border-white/10 rounded-none h-14 text-sm font-black tracking-widest uppercase text-white placeholder:text-zinc-700 focus-visible:ring-red-600" />
             </div>
             <DialogFooter className="mt-4">
               <Button type="submit" disabled={loading} className="w-full bg-red-600 hover:bg-red-700 rounded-none h-16 font-black uppercase tracking-[0.4em] text-[10px]">
@@ -138,4 +151,151 @@ export default function Home() {
       </Dialog>
     </div>
   );
+}
+
+function ScoutMissionSimulator() {
+  const [missionState, setMissionState] = useState<'idle' | 'scanning' | 'results'>('idle');
+  const [foundCompetitors, setFoundCompetitors] = useState<any[]>([]);
+
+  const startMission = () => {
+    setMissionState('scanning');
+    setTimeout(() => {
+      setFoundCompetitors([
+        { name: 'bigcommerce', ads: '46 ads', status: 'pending', relevance: '85%' },
+        { name: 'squarespace', ads: '48 ads', status: 'pending', relevance: '72%' },
+        { name: 'shopify', ads: '124 ads', status: 'approved', relevance: '98%' }
+      ]);
+      setMissionState('results');
+    }, 3000);
+  };
+
+  return (
+    <div className="w-full max-w-4xl mx-auto bg-zinc-950 border border-white/10 p-8 shadow-2xl relative overflow-hidden group">
+      {/* Simulation HUD Decor */}
+      <div className="absolute top-0 left-0 w-full h-1 bg-primary/20" />
+      <div className="flex items-center justify-between mb-10">
+        <div className="flex items-center gap-3">
+          <Radar className={cn("w-5 h-5", missionState === 'scanning' ? "text-primary animate-spin" : "text-zinc-600")} />
+          <span className="text-[10px] font-black tracking-[0.3em] uppercase text-white">Scout Agent v4.2</span>
+        </div>
+        <div className="flex items-center gap-2">
+          <div className={cn("w-2 h-2 rounded-full", missionState === 'idle' ? "bg-zinc-700" : missionState === 'scanning' ? "bg-amber-500 animate-pulse" : "bg-green-500")} />
+          <span className="text-[8px] font-black tracking-widest uppercase text-zinc-500">
+            {missionState === 'idle' ? 'Ready' : missionState === 'scanning' ? 'Infiltrating' : 'Intel Secured'}
+          </span>
+        </div>
+      </div>
+
+      <div className="min-h-[300px] flex flex-col justify-center items-center gap-8 relative">
+        <AnimatePresence mode="wait">
+          {missionState === 'idle' && (
+            <motion.div 
+              key="idle"
+              initial={{ opacity: 0 }} 
+              animate={{ opacity: 1 }} 
+              exit={{ opacity: 0 }}
+              className="text-center space-y-8"
+            >
+              <h3 className="text-2xl font-black tracking-[0.2em] uppercase italic text-zinc-400">Initialize New Mission</h3>
+              <p className="text-[10px] text-zinc-600 uppercase tracking-widest max-w-md mx-auto">Configure your industry sector and deployment keywords to begin autonomous reconnaissance.</p>
+              <Button 
+                onClick={startMission}
+                className="rounded-none bg-primary hover:bg-red-700 h-16 px-12 font-black uppercase tracking-[0.3em] text-[10px]"
+              >
+                Launch Scout Agent
+              </Button>
+            </motion.div>
+          )}
+
+          {missionState === 'scanning' && (
+            <motion.div 
+              key="scanning"
+              initial={{ opacity: 0 }} 
+              animate={{ opacity: 1 }} 
+              exit={{ opacity: 0 }}
+              className="w-full max-w-md space-y-6"
+            >
+              <div className="space-y-2">
+                <div className="flex justify-between text-[10px] font-black tracking-widest text-zinc-500 uppercase">
+                  <span>Infiltrating Meta Ad Library...</span>
+                  <span>74%</span>
+                </div>
+                <div className="w-full h-1 bg-zinc-900 overflow-hidden">
+                  <motion.div 
+                    initial={{ x: '-100%' }}
+                    animate={{ x: '0%' }}
+                    transition={{ duration: 3 }}
+                    className="h-full bg-primary"
+                  />
+                </div>
+              </div>
+              <div className="flex items-center gap-4 py-4 border-y border-white/5 opacity-50">
+                <Search className="w-4 h-4 text-primary animate-pulse" />
+                <span className="text-[10px] font-bold tracking-[0.2em] uppercase text-zinc-400 italic">Scanning: E-commerce & Retail Competitors...</span>
+              </div>
+            </motion.div>
+          )}
+
+          {missionState === 'results' && (
+            <motion.div 
+              key="results"
+              initial={{ opacity: 0 }} 
+              animate={{ opacity: 1 }}
+              className="w-full space-y-4"
+            >
+              <div className="flex justify-between items-end mb-8 border-b border-white/10 pb-4">
+                <div>
+                   <h4 className="text-xl font-black tracking-widest uppercase italic">E-commerce Competitors</h4>
+                   <p className="text-[8px] text-zinc-500 font-bold tracking-[0.2em] uppercase mt-1">3 keywords • 8 discovered • 0 tracked</p>
+                </div>
+                <Button variant="ghost" className="text-[10px] font-black tracking-widest uppercase text-zinc-500" onClick={() => setMissionState('idle')}>Reset Mission</Button>
+              </div>
+              
+              <div className="grid gap-4">
+                {foundCompetitors.map((comp, i) => (
+                  <motion.div 
+                    key={comp.name}
+                    initial={{ x: -20, opacity: 0 }}
+                    animate={{ x: 0, opacity: 1 }}
+                    transition={{ delay: i * 0.1 }}
+                    className="flex items-center justify-between p-6 bg-white/5 border border-white/5 hover:border-red-600/30 transition-all group/item"
+                  >
+                    <div className="flex items-center gap-6">
+                      <div className="w-12 h-12 bg-zinc-900 flex items-center justify-center text-xs font-black text-zinc-500 uppercase">
+                        {comp.relevance.replace('%', '')}
+                      </div>
+                      <div>
+                        <div className="flex items-center gap-2">
+                          <span className="font-black uppercase tracking-widest text-white">{comp.name}</span>
+                          <span className="text-[8px] text-zinc-600 font-bold uppercase tracking-widest italic">{comp.ads} • {comp.status}</span>
+                        </div>
+                        <p className="text-[9px] text-zinc-500 mt-1 uppercase tracking-wider font-light italic">Found via keyword search with {comp.relevance} relevance.</p>
+                      </div>
+                    </div>
+                    <div className="flex gap-2">
+                      <button className="p-2 border border-white/10 hover:bg-primary hover:border-primary transition-colors">
+                        <CheckCircle2 className="w-4 h-4" />
+                      </button>
+                      <button className="p-2 border border-white/10 hover:bg-zinc-800 transition-colors">
+                        <XCircle className="w-4 h-4" />
+                      </button>
+                    </div>
+                  </motion.div>
+                ))}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+
+      {/* Decorative Tech Grid */}
+      <div className="absolute bottom-4 right-4 text-[6px] font-black text-zinc-800 tracking-[1em] uppercase pointer-events-none">
+        00-A // TACTICAL OVERLAY // PRIVA-BETA
+      </div>
+    </div>
+  );
+}
+
+function cn(...classes: any[]) {
+  return classes.filter(Boolean).join(' ');
 }
