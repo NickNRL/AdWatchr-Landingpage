@@ -27,21 +27,33 @@ export default function Home() {
 
   const handleOpenModal = () => setModalOpen(true);
   
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setLoading(true);
     
-    const formData = new FormData(e.currentTarget as HTMLFormElement);
-    const name = formData.get("name");
-    const email = formData.get("email");
+    const formData = new FormData(e.currentTarget);
+    const name = formData.get("name")?.toString();
+    const email = formData.get("email")?.toString();
+
+    console.log("Submitting:", { name, email });
+
+    if (!name || !email) {
+      toast({
+        variant: "destructive",
+        title: "VALIDATION ERROR",
+        description: "Please ensure all fields are filled correctly.",
+      });
+      setLoading(false);
+      return;
+    }
 
     try {
       const { error } = await supabase
         .from("User")
         .insert([{ 
           id: crypto.randomUUID(),
-          name, 
-          email, 
+          name: name, 
+          email: email, 
           role: 'user', 
           isActive: true 
         }]);
