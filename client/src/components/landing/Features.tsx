@@ -1,43 +1,43 @@
 import { motion } from "framer-motion";
-import { Target, Radio, Cpu, Activity, Globe, Users, Monitor, Search, Layers } from "lucide-react";
+import { Search, Monitor, Layers, Activity, Bell, Database, Cpu } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 
 const features = [
   {
-    icon: Search,
-    title: "Ad Surveillance",
-    description: "Infiltrate and monitor active ad libraries across Facebook, Instagram, TikTok, and Google.",
-    tag: "AD-INT"
-  },
-  {
-    icon: Layers,
-    title: "Landing Page Decrypt",
-    description: "Automatic capture of competitor landing pages. Track hidden A/B tests and funnel iterations.",
-    tag: "FUNNEL"
+    icon: Cpu,
+    title: "Scout Agent AI",
+    description: "Our AI autonomously discovers new competitors in your industry. Set up missions and let Scout find advertisers you never knew existed.",
+    tag: "NEW"
   },
   {
     icon: Monitor,
-    title: "Content Monitoring",
-    description: "Strategic tracking of competitor social content, blog posts, and newsletter deployments.",
-    tag: "CON-INT"
+    title: "Real-Time Monitoring",
+    description: "Track competitor ads 24/7 with our Chrome extension. Get instant alerts when new ads launch or existing ones change.",
+    tag: "SIGINT"
+  },
+  {
+    icon: Search,
+    title: "Change Detection",
+    description: "Never miss a creative update. We detect headline changes, copy updates, new images, and removed campaigns automatically.",
+    tag: "DELTA"
+  },
+  {
+    icon: Database,
+    title: "Ad Library & Collections",
+    description: "Save and organize competitor ads into collections. Build your swipe file of winning creatives for inspiration.",
+    tag: "VAULT"
   },
   {
     icon: Activity,
-    title: "Spend Triangulation",
-    description: "Advanced algorithms to estimate competitor budget allocation and scaling signals.",
-    tag: "ECON"
+    title: "Analytics Dashboard",
+    description: "See which competitors are most active, track ad trends over time, and identify patterns in successful campaigns.",
+    tag: "ELINT"
   },
   {
-    icon: Globe,
-    title: "Market Intercept",
-    description: "Global archive of competitor marketing moves. Decrypt their long-term growth strategy.",
-    tag: "GEO"
-  },
-  {
-    icon: Users,
-    title: "Operative Workspace",
-    description: "Secure collaborative environment for growth teams to share intelligence and field reports.",
-    tag: "TEAM"
+    icon: Bell,
+    title: "Smart Notifications",
+    description: "Get alerts via email, push, or in-app. Customize what you want to be notified about and when.",
+    tag: "ALERTS"
   }
 ];
 
@@ -46,9 +46,9 @@ export default function Features() {
     <section id="features" className="py-32 bg-zinc-950 relative border-y border-white/5">
       <div className="container mx-auto px-6">
         <div className="max-w-3xl mb-24 border-l-4 border-red-600 pl-8">
-          <h2 className="text-4xl md:text-5xl font-black mb-6 tracking-tight">Marketing Intelligence Arsenal</h2>
+          <h2 className="text-4xl md:text-5xl font-black mb-6 tracking-tight">Everything You Need to Dominate</h2>
           <p className="text-xl text-muted-foreground font-light tracking-wide">
-            Equip your growth team with full-spectrum surveillance of competitor marketing maneuvers.
+            From automated monitoring to AI-powered competitor discovery, AdWatchr gives you the unfair advantage.
           </p>
         </div>
 
