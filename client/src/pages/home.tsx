@@ -38,7 +38,13 @@ export default function Home() {
     try {
       const { error } = await supabase
         .from("User")
-        .insert([{ name, email, role: 'user', isActive: true }]);
+        .insert([{ 
+          id: crypto.randomUUID(),
+          name, 
+          email, 
+          role: 'user', 
+          isActive: true 
+        }]);
 
       if (error) throw error;
 
